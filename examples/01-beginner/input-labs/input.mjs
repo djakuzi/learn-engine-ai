@@ -14,7 +14,8 @@ export function createInputState(){
   function consume(){const frame=snapshot();pressed.clear();released.clear();dx=dy=0;return frame;}
   // Focus loss cancels input instead of synthesizing game actions.
   function clear(){held.clear();pressed.clear();released.clear();pointer=null;dx=dy=0;}
-  function endPointer(){pointer=null;dx=dy=0;}
+  // Reset the gesture anchor, not movement already queued for the next sample.
+  function endPointer(){pointer=null;}
   return {down,up,move,snapshot,consume,clear,endPointer};
 }
 export function localPointer(clientX,clientY,rect){return {x:clientX-rect.left,y:clientY-rect.top};}

@@ -21,6 +21,10 @@ def exercise(page):
     page.keyboard.press('w');page.keyboard.press('Space');assert 'pressed [KeyW]' in lab.locator('[data-last]').inner_text() and 'released [KeyW]' in lab.locator('[data-last]').inner_text()
     page.keyboard.down('d');lab.locator('[data-action=sample]').focus();assert metric('Held')=='—';page.keyboard.up('d');check()
     click('reset');surface.scroll_into_view_if_needed();box=surface.bounding_box();x=box['x']+box['width']*.25;y=box['y']+box['height']*.4;page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+80,y-40,steps=4);page.mouse.up();assert metric('Yaw')=='20°' and metric('Pitch')=='10°';page.keyboard.press('Space');assert 'Δ (80, -40)' in lab.locator('[data-last]').inner_text();page.keyboard.press('Space');assert 'Δ (0, 0)' in lab.locator('[data-last]').inner_text()
+    # Two distinct gestures before one sample: preserve both deltas, not the gap between anchors.
+    page.mouse.move(x,y);page.mouse.down();page.mouse.move(x+20,y+4);page.mouse.up()
+    page.mouse.move(x+50,y+30);page.mouse.down();page.mouse.move(x+58,y+26);page.mouse.up()
+    page.keyboard.press('Space');assert 'Δ (28, 0)' in lab.locator('[data-last]').inner_text();page.keyboard.press('Space');assert 'Δ (0, 0)' in lab.locator('[data-last]').inner_text()
     for _ in range(7):click('aim-up')
     assert metric('Pitch')=='85°'
     choose('movement');key('W');key('D');assert metric('Intent XZ')=='(1, -1)';assert metric('С ограничением')=='3 м/с';assert metric('Скорость без ограничения')=='4.243 м/с'

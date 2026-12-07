@@ -14,7 +14,7 @@ slug: /learning/01-beginner/movement-and-input/sections/player-control/
 
 ## Эксперимент
 
-В Movement Laboratory задай W и D виртуальными кнопками или сфокусируй площадку и используй клавиши при запущенном цикле. Сравни режим Raw и Limited, выполни шаг и опыт за две секунды. В лаборатории при потере фокуса управление отменяется и симуляция останавливается. Это защитное решение учебного примера; настоящая игра должна отдельно определить политику паузы.
+В Movement Laboratory задай W и D виртуальными кнопками или сфокусируй площадку и используй клавиши при запущенном цикле. Сравни режим Raw и Limited, выполни шаг и опыт за две секунды. В лаборатории при потере фокуса управление отменяется и симуляция останавливается. «Опыт за 2 с» каждый раз рассчитывает движение из начала координат; ручной шаг и RAF продолжают текущую позицию. Это защитное решение учебного примера; настоящая игра должна отдельно определить политику паузы.
 
 ```learn-lab
 movement
@@ -43,7 +43,7 @@ function updatePlayer(player, intent, dt) {
 // Один шаг:
 const intent = movementIntent(input.consume().held);
 player = updatePlayer(player, intent, 1 / 60);
-mesh.position.set(player.position.x, 0, player.position.z);
+mesh.position.set(player.position.x, 0, player.position.z); // Scene с единичным transform
 ```
 
 Здесь `input` — экземпляр `createInputState`, `mesh` — визуальное представление. Для настоящего RAF вместо `1/60` используй измеренный delta time и выбранную политику больших интервалов. Не создавай второй RAF ради обновления Mesh; отображение следует за update в одном цикле.
@@ -66,8 +66,8 @@ movement
 import {movementVelocity, integratePosition} from './movement.mjs';
 const start = {x: 0, z: 0};
 const intent = {x: 1, z: 0};
-const next = integratePosition(start, movementVelocity(intent, 4), 0.1);
-console.assert(Math.abs(next.x - 0.4) < 1e-8 && next.z === 0);
+const next = integratePosition(start, movementVelocity(intent, 4), 0.5);
+console.assert(Math.abs(next.x - 2) < 1e-8 && next.z === 0);
 ```
 
 Запусти этот пример в каталоге `examples/01-beginner/input-labs`, сохранив код в отдельный `.mjs` рядом с `movement.mjs`. Самостоятельно реализуй адаптер, который возвращает направление к точке, используя разность координат и ограничение длины вектора. Когда цель достигнута, возвращай нулевое направление. Это пока не поиск пути и не AI-система: мы заменяем источник команды без изменения контроллера. Такой тест особенно полезен перед итоговой игрой, где управление должно работать и без DOM.
