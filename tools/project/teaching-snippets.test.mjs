@@ -28,3 +28,11 @@ test('standalone setup lesson pins the same Three.js and Vite versions as the re
  assert.ok(md.includes('npm install three@'+pkg.dependencies.three+'\n'));
  assert.ok(md.includes('npm install -D vite@'+pkg.devDependencies.vite+'\n'));
 });
+
+test('lesson distinguishes fixed-duration interpolation from per-frame convergence',()=>{
+ const fn=vm.runInNewContext(snippet('game-mathematics/sections/interpolation.md','function compareInterpolation')+'\ncompareInterpolation');
+ const a=fn(30),b=fn(60);
+ assert.equal(a.fixed,50);assert.equal(b.fixed,50);
+ approx(a.repeated,100*(1-.9**30));approx(b.repeated,100*(1-.9**60));
+ assert.ok(b.repeated>a.repeated&&b.repeated<100);
+});
