@@ -296,9 +296,7 @@
       "status": "in-progress",
       "question": "Почему одинаковая геометрия может выглядеть по-разному?",
       "controls": [
-        "material type",
-        "color",
-        "wireframe"
+        "color", "opacity", "wireframe"
       ],
       "observables": [
         "material settings",
