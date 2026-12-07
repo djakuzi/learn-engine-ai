@@ -11,6 +11,7 @@ export function findUnsafeMdxProse(source) {
     const marker=line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
     if(fence){if(marker&&marker[1][0]===fence[0]&&marker[1].length>=fence.length&&!marker[2].trim())fence=null;continue;}
     if(marker){fence=marker[1];continue;}
+    if(/^\s*<details>\s*<summary>/.test(line))issues.push({line:index+1,text:line});
     // Mask code spans, inline TeX, escaped punctuation, and the two allowed HTML tags.
     const prose=line.replace(/(`+)(.*?)\1/g,'').replace(/(?<!\\)\$[^$\n]+(?<!\\)\$/g,'').replace(/\\[{}<>\\]/g,'').replace(/<\/?(?:details|summary)>/g,'');
     if(/[{}<]/.test(prose))issues.push({line:index+1,text:line});

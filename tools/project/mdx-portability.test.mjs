@@ -13,5 +13,6 @@ test('unsafe raw expressions and less-than comparisons are detected with line nu
  assert.deepEqual(findUnsafeMdxProse('---\nslug: /x/\n---\nReturn {x,y}\n0 < near < far\n<script>\n').map(x=>x.line),[4,5,6]);
 });
 test('inline code, math, escaped symbols, supported disclosure and fenced code are allowed',()=>{
- assert.deepEqual(findUnsafeMdxProse('`{x,y}` and `a < b`\n$x_{1}$ and \\{x\\} \\<\n<details><summary>Answer</summary>\n```js\nconst a = {x: 1};\n```\n</details>\n~~~~js\n{a}\n~~~~'),[]);
+ assert.deepEqual(findUnsafeMdxProse('`{x,y}` and `a < b`\n$x_{1}$ and \\{x\\} \\<\n<details>\n<summary>Answer</summary>\n```js\nconst a = {x: 1};\n```\n</details>\n~~~~js\n{a}\n~~~~'),[]);
 });
+test('block disclosures reject inline opening tags',()=>{assert.equal(findUnsafeMdxProse('<details><summary>Answer</summary>\n\nText\n\n</details>').length,1);});
