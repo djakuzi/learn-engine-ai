@@ -1,0 +1,10 @@
+{
+  "name": "learn-engine-curriculum",
+  "version": "0.1.0",
+  "description": "Learn Engine: curriculum",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Learn Engine — curriculum",
+    "category": "Productivity"
+  }
+}

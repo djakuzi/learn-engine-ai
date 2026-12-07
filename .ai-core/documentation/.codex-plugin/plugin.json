@@ -1,0 +1,10 @@
+{
+  "name": "learn-engine-documentation",
+  "version": "0.1.0",
+  "description": "Learn Engine: documentation",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Learn Engine — documentation",
+    "category": "Productivity"
+  }
+}

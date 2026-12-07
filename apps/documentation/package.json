@@ -1,0 +1,41 @@
+{
+  "name": "learn-engine-documentation",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "predev": "node ../../scripts/prepare-site.mjs",
+    "dev": "docusaurus start",
+    "prebuild": "node ../../scripts/prepare-site.mjs",
+    "build": "docusaurus build",
+    "preview": "docusaurus serve",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test ../../tests/*.test.mjs",
+    "curriculum": "node ../../scripts/check-curriculum.mjs",
+    "verify": "npm run curriculum && npm test && npm run typecheck && npm run build"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@docusaurus/theme-mermaid": "3.10.2",
+    "@easyops-cn/docusaurus-search-local": "0.55.3",
+    "@mdx-js/react": "3.1.1",
+    "@mermaid-js/layout-elk": "0.1.9",
+    "mermaid": "11.17.2",
+    "prism-react-renderer": "2.4.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@docusaurus/module-type-aliases": "3.10.2",
+    "@docusaurus/plugin-content-docs": "3.10.2",
+    "@docusaurus/tsconfig": "3.10.2",
+    "@docusaurus/types": "3.10.2",
+    "@types/node": "22.20.7",
+    "@types/react": "19.3.3",
+    "typescript": "5.6.3"
+  }
+}

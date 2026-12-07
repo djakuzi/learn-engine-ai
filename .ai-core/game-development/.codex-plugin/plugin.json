@@ -1,0 +1,10 @@
+{
+  "name": "learn-engine-game-development",
+  "version": "0.1.0",
+  "description": "Learn Engine: game-development",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Learn Engine — game-development",
+    "category": "Productivity"
+  }
+}

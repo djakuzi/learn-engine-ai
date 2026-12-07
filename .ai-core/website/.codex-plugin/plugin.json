@@ -1,0 +1,10 @@
+{
+  "name": "learn-engine-website",
+  "version": "0.1.0",
+  "description": "Learn Engine: website",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Learn Engine — website",
+    "category": "Productivity"
+  }
+}

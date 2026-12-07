@@ -1,0 +1,68 @@
+{
+  "name": "learn-engine-local",
+  "interface": {
+    "displayName": "Learn Engine"
+  },
+  "plugins": [
+    {
+      "name": "learn-engine-curriculum",
+      "source": {
+        "source": "local",
+        "path": "./.ai-core/curriculum"
+      },
+      "policy": {
+        "installation": "INSTALLED_BY_DEFAULT",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "learn-engine-documentation",
+      "source": {
+        "source": "local",
+        "path": "./.ai-core/documentation"
+      },
+      "policy": {
+        "installation": "INSTALLED_BY_DEFAULT",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "learn-engine-game-development",
+      "source": {
+        "source": "local",
+        "path": "./.ai-core/game-development"
+      },
+      "policy": {
+        "installation": "INSTALLED_BY_DEFAULT",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "learn-engine-computer-graphics",
+      "source": {
+        "source": "local",
+        "path": "./.ai-core/computer-graphics"
+      },
+      "policy": {
+        "installation": "INSTALLED_BY_DEFAULT",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "learn-engine-website",
+      "source": {
+        "source": "local",
+        "path": "./.ai-core/website"
+      },
+      "policy": {
+        "installation": "INSTALLED_BY_DEFAULT",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

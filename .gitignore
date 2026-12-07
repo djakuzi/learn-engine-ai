@@ -1,0 +1,7 @@
+node_modules/
+.docusaurus/
+build/
+coverage/
+apps/documentation/src/generated/
+.env
+.DS_Store

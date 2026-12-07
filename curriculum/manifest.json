@@ -1,0 +1,833 @@
+{
+  "schemaVersion": 1,
+  "levels": [
+    {
+      "number": 1,
+      "rank": "Beginner",
+      "title": "Game Development Foundations",
+      "outcome": "Создать простую интерактивную 3D-игру.",
+      "scope": "Движение, пространство, сцена, время, ввод; без полноценной физики.",
+      "status": "in-progress",
+      "slug": "/learning/01-beginner"
+    },
+    {
+      "number": 2,
+      "rank": "Junior",
+      "title": "Gameplay Programming",
+      "outcome": "Реализовать законченные игровые механики.",
+      "scope": "Fixed timestep, физика, столкновения, состояния, контроллеры, анимация.",
+      "status": "planned",
+      "slug": null
+    },
+    {
+      "number": 3,
+      "rank": "Middle",
+      "title": "Game Systems",
+      "outcome": "Проектировать расширяемые игровые подсистемы.",
+      "scope": "ECS, события, ресурсы, AI, навигация, уровни, сериализация.",
+      "status": "planned",
+      "slug": null
+    },
+    {
+      "number": 4,
+      "rank": "Senior",
+      "title": "Computer Graphics",
+      "outcome": "Реализовать базовые части рендерера и графические эффекты.",
+      "scope": "GPU, WebGL/WebGPU, матрицы, шейдеры, материалы, PBR, тени, постобработка.",
+      "status": "planned",
+      "slug": null
+    },
+    {
+      "number": 5,
+      "rank": "Expert",
+      "title": "Advanced Game Engineering",
+      "outcome": "Проектировать производительные сетевые игры.",
+      "scope": "Multiplayer, тики, prediction, reconciliation, rollback, детерминизм, workers, профилирование.",
+      "status": "planned",
+      "slug": null
+    },
+    {
+      "number": 6,
+      "rank": "Boss",
+      "title": "Game Engine Architecture",
+      "outcome": "Спроектировать собственный движок по заданным требованиям.",
+      "scope": "Планировщик, интеграция подсистем, память, asset pipeline, редактор, платформенная абстракция.",
+      "status": "planned",
+      "slug": null
+    }
+  ],
+  "modules": [
+    {
+      "number": 1,
+      "title": "Introduction to Game Development"
+    },
+    {
+      "number": 2,
+      "title": "First 3D Scene"
+    },
+    {
+      "number": 3,
+      "title": "3D Space"
+    },
+    {
+      "number": 4,
+      "title": "Game Mathematics"
+    },
+    {
+      "number": 5,
+      "title": "Transformations"
+    },
+    {
+      "number": 6,
+      "title": "Game Objects"
+    },
+    {
+      "number": 7,
+      "title": "Camera and Rendering"
+    },
+    {
+      "number": 8,
+      "title": "Game Time and Game Loop"
+    },
+    {
+      "number": 9,
+      "title": "Movement and Input"
+    },
+    {
+      "number": 10,
+      "title": "First Game"
+    }
+  ],
+  "lessons": [
+    {
+      "id": "game-as-system",
+      "level": 1,
+      "module": 1,
+      "title": "Игра как система",
+      "objective": "Отделить игровое состояние, команды, правила и отображение.",
+      "prerequisites": [],
+      "competencies": [
+        "Реализовать чистый переход состояния и объяснить его результат."
+      ],
+      "criteria": [
+        "Объяснить, почему изменение DOM не изменяет игровые правила."
+      ],
+      "related": [
+        "web-vs-game",
+        "object-lifecycle"
+      ],
+      "next": [
+        "web-vs-game",
+        "object-lifecycle"
+      ],
+      "status": "available",
+      "path": "docs/learning/01-beginner/01-introduction/sections/game-as-system.mdx",
+      "slug": "/learning/01-beginner/game-as-system"
+    },
+    {
+      "id": "web-vs-game",
+      "level": 1,
+      "module": 1,
+      "title": "Web Development и Game Development",
+      "objective": "Сравнить событийную модель веб-интерфейса с постоянно развивающимся игровым миром.",
+      "prerequisites": [
+        "game-as-system"
+      ],
+      "competencies": [
+        "Различать событие ввода, изменение состояния и визуальное обновление."
+      ],
+      "criteria": [
+        "Разобрать действия при удержании клавиши и при отсутствии ввода."
+      ],
+      "related": [
+        "game-as-system",
+        "engine-and-subsystems",
+        "frames-and-time"
+      ],
+      "next": [
+        "engine-and-subsystems",
+        "frames-and-time"
+      ],
+      "status": "available",
+      "path": "docs/learning/01-beginner/01-introduction/sections/web-vs-game.md",
+      "slug": "/learning/01-beginner/web-vs-game"
+    },
+    {
+      "id": "engine-and-subsystems",
+      "level": 1,
+      "module": 1,
+      "title": "Движок, библиотека и подсистемы",
+      "objective": "Определить границы движка, графической библиотеки и игровых правил.",
+      "prerequisites": [
+        "web-vs-game"
+      ],
+      "competencies": [
+        "Разделять input, simulation, rendering, audio и UI."
+      ],
+      "criteria": [
+        "Нарисовать поток данных небольшой игры и обосновать выбор Three.js."
+      ],
+      "related": [
+        "web-vs-game",
+        "first-scene"
+      ],
+      "next": [
+        "first-scene"
+      ],
+      "status": "available",
+      "path": "docs/learning/01-beginner/01-introduction/sections/engine-and-subsystems.md",
+      "slug": "/learning/01-beginner/engine-and-subsystems"
+    },
+    {
+      "id": "first-scene",
+      "level": 1,
+      "module": 2,
+      "title": "Первая 3D-сцена",
+      "objective": "Создать сцену Three.js, вывести mesh и освобождать принадлежащие примеру ресурсы.",
+      "prerequisites": [
+        "engine-and-subsystems"
+      ],
+      "competencies": [
+        "Создать Scene, Camera, Mesh, Renderer и отобразить изменение позиции."
+      ],
+      "criteria": [
+        "Самостоятельно запустить сцену, изменить объект и корректно остановить демонстрацию."
+      ],
+      "related": [
+        "engine-and-subsystems",
+        "dimensions-and-axes",
+        "geometry-material-mesh",
+        "game-loop"
+      ],
+      "next": [
+        "dimensions-and-axes",
+        "geometry-material-mesh",
+        "game-loop"
+      ],
+      "status": "available",
+      "path": "docs/learning/01-beginner/02-first-scene/sections/first-scene.mdx",
+      "slug": "/learning/01-beginner/first-scene"
+    },
+    {
+      "id": "dimensions-and-axes",
+      "level": 1,
+      "module": 3,
+      "title": "Измерения, оси и начало координат",
+      "objective": "Описывать точки в трёхмерной системе.",
+      "prerequisites": [
+        "first-scene"
+      ],
+      "competencies": [
+        "Читать тройку координат."
+      ],
+      "criteria": [
+        "Предсказать положение точки по X, Y, Z."
+      ],
+      "related": [
+        "first-scene",
+        "coordinate-conventions"
+      ],
+      "next": [
+        "coordinate-conventions"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/dimensions-and-axes"
+    },
+    {
+      "id": "coordinate-conventions",
+      "level": 1,
+      "module": 3,
+      "title": "Системы координат и единицы",
+      "objective": "Различать handedness и условные единицы.",
+      "prerequisites": [
+        "dimensions-and-axes"
+      ],
+      "competencies": [
+        "Объяснять ориентацию осей и масштаб мира."
+      ],
+      "criteria": [
+        "Сопоставить две координатные системы без смешения единиц."
+      ],
+      "related": [
+        "dimensions-and-axes",
+        "local-world-space",
+        "scalars-vectors"
+      ],
+      "next": [
+        "local-world-space",
+        "scalars-vectors"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/coordinate-conventions"
+    },
+    {
+      "id": "local-world-space",
+      "level": 1,
+      "module": 3,
+      "title": "Локальные и мировые координаты",
+      "objective": "Различать положение относительно родителя и мира.",
+      "prerequisites": [
+        "coordinate-conventions"
+      ],
+      "competencies": [
+        "Распознавать пространство координат."
+      ],
+      "criteria": [
+        "Предсказать мировую позицию при переносе родителя без вращения."
+      ],
+      "related": [
+        "coordinate-conventions",
+        "transform-trs"
+      ],
+      "next": [
+        "transform-trs"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/local-world-space"
+    },
+    {
+      "id": "scalars-vectors",
+      "level": 1,
+      "module": 4,
+      "title": "Скаляры и векторы",
+      "objective": "Представлять направленные величины компонентами.",
+      "prerequisites": [
+        "coordinate-conventions"
+      ],
+      "competencies": [
+        "Различать точку, вектор и скаляр."
+      ],
+      "criteria": [
+        "Интерпретировать компоненты и единицы вектора."
+      ],
+      "related": [
+        "coordinate-conventions",
+        "vector-arithmetic"
+      ],
+      "next": [
+        "vector-arithmetic"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/scalars-vectors"
+    },
+    {
+      "id": "vector-arithmetic",
+      "level": 1,
+      "module": 4,
+      "title": "Сложение и вычитание векторов",
+      "objective": "Вычислять перемещение и направление между точками.",
+      "prerequisites": [
+        "scalars-vectors"
+      ],
+      "competencies": [
+        "Реализовать операции над компонентами."
+      ],
+      "criteria": [
+        "Проверить операцию на отрицательных координатах."
+      ],
+      "related": [
+        "scalars-vectors",
+        "length-distance-normalization",
+        "interpolation"
+      ],
+      "next": [
+        "length-distance-normalization",
+        "interpolation"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/vector-arithmetic"
+    },
+    {
+      "id": "length-distance-normalization",
+      "level": 1,
+      "module": 4,
+      "title": "Длина, расстояние и нормализация",
+      "objective": "Вычислять расстояние и единичное направление.",
+      "prerequisites": [
+        "vector-arithmetic"
+      ],
+      "competencies": [
+        "Обрабатывать нулевой вектор и различать расстояние и направление."
+      ],
+      "criteria": [
+        "Вручную и в JS решить пример, включая нулевую длину."
+      ],
+      "related": [
+        "vector-arithmetic",
+        "angles-trigonometry",
+        "delta-time",
+        "movement"
+      ],
+      "next": [
+        "angles-trigonometry",
+        "delta-time",
+        "movement"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/length-distance-normalization"
+    },
+    {
+      "id": "angles-trigonometry",
+      "level": 1,
+      "module": 4,
+      "title": "Углы, радианы и тригонометрия",
+      "objective": "Связать угол и направление на плоскости.",
+      "prerequisites": [
+        "length-distance-normalization"
+      ],
+      "competencies": [
+        "Конвертировать углы и использовать sin/cos."
+      ],
+      "criteria": [
+        "Проверить направления на основных углах."
+      ],
+      "related": [
+        "length-distance-normalization",
+        "transform-trs"
+      ],
+      "next": [
+        "transform-trs"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/angles-trigonometry"
+    },
+    {
+      "id": "interpolation",
+      "level": 1,
+      "module": 4,
+      "title": "Линейная интерполяция",
+      "objective": "Вычислять промежуточные значения.",
+      "prerequisites": [
+        "vector-arithmetic"
+      ],
+      "competencies": [
+        "Использовать lerp и понимать параметр t."
+      ],
+      "criteria": [
+        "Предсказать результат при t=0, 0.5, 1."
+      ],
+      "related": [
+        "vector-arithmetic",
+        "crystal-collector"
+      ],
+      "next": [
+        "crystal-collector"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/interpolation"
+    },
+    {
+      "id": "transform-trs",
+      "level": 1,
+      "module": 5,
+      "title": "Translation, rotation, scale",
+      "objective": "Управлять пространственным преобразованием объекта.",
+      "prerequisites": [
+        "local-world-space",
+        "angles-trigonometry"
+      ],
+      "competencies": [
+        "Изменять TRS и базовые Euler angles."
+      ],
+      "criteria": [
+        "Объяснить результат разных последовательностей операций."
+      ],
+      "related": [
+        "local-world-space",
+        "angles-trigonometry",
+        "scene-graph",
+        "geometry-material-mesh",
+        "camera-projections"
+      ],
+      "next": [
+        "scene-graph",
+        "geometry-material-mesh",
+        "camera-projections"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/transform-trs"
+    },
+    {
+      "id": "scene-graph",
+      "level": 1,
+      "module": 5,
+      "title": "Scene Graph и наследование",
+      "objective": "Понимать иерархию parent/child и композицию преобразований.",
+      "prerequisites": [
+        "transform-trs"
+      ],
+      "competencies": [
+        "Строить иерархию объектов."
+      ],
+      "criteria": [
+        "Предсказать изменение дочернего объекта при повороте родителя."
+      ],
+      "related": [
+        "transform-trs",
+        "crystal-collector"
+      ],
+      "next": [
+        "crystal-collector"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/scene-graph"
+    },
+    {
+      "id": "geometry-material-mesh",
+      "level": 1,
+      "module": 6,
+      "title": "Geometry, Material и Mesh",
+      "objective": "Различать форму, визуальные свойства и экземпляр.",
+      "prerequisites": [
+        "first-scene",
+        "transform-trs"
+      ],
+      "competencies": [
+        "Создавать примитивы и переиспользовать ресурсы."
+      ],
+      "criteria": [
+        "Объяснить различие двух mesh с общей geometry."
+      ],
+      "related": [
+        "first-scene",
+        "transform-trs",
+        "object-lifecycle",
+        "basic-lighting"
+      ],
+      "next": [
+        "object-lifecycle",
+        "basic-lighting"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/geometry-material-mesh"
+    },
+    {
+      "id": "object-lifecycle",
+      "level": 1,
+      "module": 6,
+      "title": "Игровые данные и жизненный цикл объектов",
+      "objective": "Управлять созданием, удалением и визуальным представлением.",
+      "prerequisites": [
+        "geometry-material-mesh",
+        "game-as-system"
+      ],
+      "competencies": [
+        "Различать удаление из сцены и освобождение ресурса."
+      ],
+      "criteria": [
+        "Удалить объект, сохранив общий ресурс другого объекта."
+      ],
+      "related": [
+        "geometry-material-mesh",
+        "game-as-system",
+        "crystal-collector"
+      ],
+      "next": [
+        "crystal-collector"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/object-lifecycle"
+    },
+    {
+      "id": "camera-projections",
+      "level": 1,
+      "module": 7,
+      "title": "Perspective и Orthographic camera",
+      "objective": "Сравнить проекции и параметры FOV, aspect, clipping.",
+      "prerequisites": [
+        "transform-trs"
+      ],
+      "competencies": [
+        "Настраивать две камеры."
+      ],
+      "criteria": [
+        "Объяснить видимое изменение при смене FOV и проекции."
+      ],
+      "related": [
+        "transform-trs",
+        "viewport-resolution",
+        "basic-lighting",
+        "camera-control"
+      ],
+      "next": [
+        "viewport-resolution",
+        "basic-lighting",
+        "camera-control"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/camera-projections"
+    },
+    {
+      "id": "viewport-resolution",
+      "level": 1,
+      "module": 7,
+      "title": "Viewport и разрешение",
+      "objective": "Различать CSS-размер, размер буфера и aspect ratio.",
+      "prerequisites": [
+        "camera-projections"
+      ],
+      "competencies": [
+        "Адаптировать изображение при resize."
+      ],
+      "criteria": [
+        "Проверить отсутствие растяжения при смене размеров."
+      ],
+      "related": [
+        "camera-projections",
+        "crystal-collector"
+      ],
+      "next": [
+        "crystal-collector"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/viewport-resolution"
+    },
+    {
+      "id": "basic-lighting",
+      "level": 1,
+      "module": 7,
+      "title": "Базовое освещение",
+      "objective": "Понимать роль света и реакции материалов.",
+      "prerequisites": [
+        "geometry-material-mesh",
+        "camera-projections"
+      ],
+      "competencies": [
+        "Настроить базовый источник света."
+      ],
+      "criteria": [
+        "Объяснить разницу освещаемого и неосвещаемого материала."
+      ],
+      "related": [
+        "geometry-material-mesh",
+        "camera-projections",
+        "crystal-collector"
+      ],
+      "next": [
+        "crystal-collector"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/basic-lighting"
+    },
+    {
+      "id": "frames-and-time",
+      "level": 1,
+      "module": 8,
+      "title": "Кадры, FPS и frame time",
+      "objective": "Различать частоту кадров, длительность кадра и время симуляции.",
+      "prerequisites": [
+        "web-vs-game"
+      ],
+      "competencies": [
+        "Переводить миллисекунды в секунды."
+      ],
+      "criteria": [
+        "Вычислить длительность кадра для 30 и 60 FPS."
+      ],
+      "related": [
+        "web-vs-game",
+        "game-loop"
+      ],
+      "next": [
+        "game-loop"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/frames-and-time"
+    },
+    {
+      "id": "game-loop",
+      "level": 1,
+      "module": 8,
+      "title": "Game loop, update и render",
+      "objective": "Организовать цикл с requestAnimationFrame и жизненным циклом.",
+      "prerequisites": [
+        "frames-and-time",
+        "first-scene"
+      ],
+      "competencies": [
+        "Запускать, останавливать и возобновлять цикл."
+      ],
+      "criteria": [
+        "Не допускать второго параллельного цикла."
+      ],
+      "related": [
+        "frames-and-time",
+        "first-scene",
+        "delta-time",
+        "input-state"
+      ],
+      "next": [
+        "delta-time",
+        "input-state"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/game-loop"
+    },
+    {
+      "id": "delta-time",
+      "level": 1,
+      "module": 8,
+      "title": "Delta time и независимость от FPS",
+      "objective": "Сравнить движение за кадр и за секунду.",
+      "prerequisites": [
+        "game-loop",
+        "length-distance-normalization"
+      ],
+      "competencies": [
+        "Вычислять перемещение с учётом времени."
+      ],
+      "criteria": [
+        "Получить одинаковое перемещение при разных FPS в контролируемом опыте."
+      ],
+      "related": [
+        "game-loop",
+        "length-distance-normalization",
+        "movement"
+      ],
+      "next": [
+        "movement"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/delta-time"
+    },
+    {
+      "id": "input-state",
+      "level": 1,
+      "module": 9,
+      "title": "Клавиатура, мышь и состояние ввода",
+      "objective": "Преобразовывать DOM-события в состояние управления.",
+      "prerequisites": [
+        "game-loop"
+      ],
+      "competencies": [
+        "Хранить нажатые клавиши и обрабатывать потерю фокуса."
+      ],
+      "criteria": [
+        "Устранить залипание клавиш после blur."
+      ],
+      "related": [
+        "game-loop",
+        "movement"
+      ],
+      "next": [
+        "movement"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/input-state"
+    },
+    {
+      "id": "movement",
+      "level": 1,
+      "module": 9,
+      "title": "Скорость, направление и диагональ",
+      "objective": "Интегрировать направление, скорость и время.",
+      "prerequisites": [
+        "input-state",
+        "delta-time",
+        "length-distance-normalization"
+      ],
+      "competencies": [
+        "Нормализовать диагональное движение."
+      ],
+      "criteria": [
+        "Сравнить длины осевого и диагонального перемещения."
+      ],
+      "related": [
+        "input-state",
+        "delta-time",
+        "length-distance-normalization",
+        "camera-control",
+        "crystal-collector"
+      ],
+      "next": [
+        "camera-control",
+        "crystal-collector"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/movement"
+    },
+    {
+      "id": "camera-control",
+      "level": 1,
+      "module": 9,
+      "title": "Базовое управление камерой",
+      "objective": "Управлять наблюдением без изменения игровых правил.",
+      "prerequisites": [
+        "movement",
+        "camera-projections"
+      ],
+      "competencies": [
+        "Отделять управление объектом и камерой."
+      ],
+      "criteria": [
+        "Изменить камеру, сохранив состояние симуляции."
+      ],
+      "related": [
+        "movement",
+        "camera-projections",
+        "crystal-collector"
+      ],
+      "next": [
+        "crystal-collector"
+      ],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/camera-control"
+    },
+    {
+      "id": "crystal-collector",
+      "level": 1,
+      "module": 10,
+      "title": "3D Crystal Collector",
+      "objective": "Объединить знания уровня в завершённую игру с перезапуском.",
+      "prerequisites": [
+        "scene-graph",
+        "object-lifecycle",
+        "viewport-resolution",
+        "basic-lighting",
+        "movement",
+        "camera-control",
+        "interpolation"
+      ],
+      "competencies": [
+        "Создать арену, сбор кристаллов по расстоянию, счёт и победу."
+      ],
+      "criteria": [
+        "Игра запускается, все кристаллы собираются, победа и перезапуск работают."
+      ],
+      "related": [
+        "scene-graph",
+        "object-lifecycle",
+        "viewport-resolution",
+        "basic-lighting",
+        "movement",
+        "camera-control",
+        "interpolation"
+      ],
+      "next": [],
+      "status": "planned",
+      "path": null,
+      "slug": "/learning/01-beginner/crystal-collector"
+    }
+  ]
+}
