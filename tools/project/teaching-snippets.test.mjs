@@ -21,3 +21,10 @@ test('camera follow example preserves offset without mutating target',()=>{
  const p=[2,0,-3],a=fn(p),b=fn([3,0,-3]);
  assert.deepEqual(Array.from(a.position),[2,5,4]);assert.deepEqual(Array.from(b.position),[3,5,4]);assert.deepEqual(Array.from(a.target),p);assert.deepEqual(p,[2,0,-3]);
 });
+
+test('standalone setup lesson pins the same Three.js and Vite versions as the repository',()=>{
+ const pkg=JSON.parse(readFileSync(new URL('../../package.json',import.meta.url),'utf8'));
+ const md=readFileSync(new URL('first-3d-scene/sections/setup.md',base),'utf8');
+ assert.ok(md.includes('npm install three@'+pkg.dependencies.three+'\n'));
+ assert.ok(md.includes('npm install -D vite@'+pkg.devDependencies.vite+'\n'));
+});
