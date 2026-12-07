@@ -20,7 +20,7 @@ export function createFrameModel(speed=3) {
 // A single owner of requestAnimationFrame; injected scheduler for unit tests.
 export function createLoop({request,cancel,onFrame,maxDelta=.1}) {
   if(!Number.isFinite(maxDelta)||maxDelta<=0) throw RangeError('Invalid maxDelta');
-  let running=false, handle=null, previous=null, generation=0;
+  let running=false, disposed=false, handle=null, previous=null, generation=0;
   function schedule(token){
     handle=request(timestamp=>{
       if(!running||token!==generation)return;
@@ -32,7 +32,8 @@ export function createLoop({request,cancel,onFrame,maxDelta=.1}) {
       if(running&&token===generation) schedule(token);
     });
   }
-  function start(){if(running)return false;running=true;previous=null;schedule(++generation);return true;}
+  function start(){if(running||disposed)return false;running=true;previous=null;schedule(++generation);return true;}
   function pause(){running=false;generation++;if(handle!==null)cancel(handle);handle=null;previous=null;}
-  return {start,pause,dispose:pause,isRunning:()=>running,hasPending:()=>handle!==null};
+  function dispose(){if(disposed)return;disposed=true;pause();}
+  return {start,pause,dispose,isRunning:()=>running,hasPending:()=>handle!==null};
 }

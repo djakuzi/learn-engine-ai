@@ -40,7 +40,7 @@ function updatePosition(position, velocity, deltaTime) {
 }
 ```
 
-На JavaScript timestamp RAF задаётся в миллисекундах. Сохрани предыдущий timestamp и переведи разность в секунды. Первый callback лишь устанавливает начальную точку отсчёта.
+На JavaScript timestamp RAF задаётся в миллисекундах. Сохрани предыдущий timestamp и переведи разность в секунды. Первый callback устанавливает начальную точку отсчёта и передаёт нулевой dt; при этом update и render могут выполниться, но движение за прошедшее время равно нулю.
 
 ```js
 let previous = null;
