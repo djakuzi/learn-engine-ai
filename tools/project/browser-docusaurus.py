@@ -34,6 +34,7 @@ with TemporaryDirectory() as tmp:
             if visual:
                 visual.mkdir(parents=True,exist_ok=True)
                 (visual/'labs').mkdir(exist_ok=True)
+                (visual/'labs-390').mkdir(exist_ok=True)
             def assert_viewport(label):
                 try:
                     page.wait_for_function('document.documentElement.scrollWidth <= innerWidth',timeout=3000)
@@ -78,8 +79,14 @@ with TemporaryDirectory() as tmp:
                     if lab['id']=='crystal-collector':
                         exercise_round(page,section.locator('.crystal-game'));assert canvas.evaluate('(c)=>window.__learnGL.some(r=>r.canvas===c&&r.draws>0&&!r.gl.isContextLost()&&r.gl.getError()===r.gl.NO_ERROR)')
                     page.set_viewport_size({'width':390,'height':844});assert_viewport(lab['id']);page.set_viewport_size({'width':1360,'height':900})
+                # Test every mounted lab on mobile, not only WebGL scenes.
+                page.set_viewport_size({'width':390,'height':844});assert_viewport(lab['id'])
                 if visual:
-                    section.screenshot(path=str(visual/'labs'/f"{lab['id']}.png"),animations='disabled')
+                    # Remove only the fixed header from the screenshot, not from the running UI.
+                    section.screenshot(path=str(visual/'labs-390'/f"{lab['id']}.png"),animations='disabled',style='.navbar { visibility: hidden !important; }')
+                page.set_viewport_size({'width':1360,'height':900});assert_viewport(lab['id'])
+                if visual:
+                    section.screenshot(path=str(visual/'labs'/f"{lab['id']}.png"),animations='disabled',style='.navbar { visibility: hidden !important; }')
                 section.get_by_role('button',name='Закрыть лабораторию',exact=True).click();assert not section.locator('canvas').count(),lab['id']
                 if lab['id'] in ('first-scene','crystal-collector'):
                     page.wait_for_function('window.__learnGL.every(r=>!r.canvas.isConnected&&r.gl.isContextLost())')
@@ -110,6 +117,6 @@ with TemporaryDirectory() as tmp:
                                 review.evaluate('document.fonts.ready')
                                 review.screenshot(path=str(directory/f'{name}.png'),animations='disabled')
                         finally:review.close()
-                (visual/'README.txt').write_text('Visual review material, not approval. 14 representative routes in each of 4 theme/viewport combinations and 26 mounted lab regions. Inspect actual PNGs and use the compiled preview for remaining interactions.\n',encoding='utf-8')
+                (visual/'README.txt').write_text('Visual review material, not approval. 14 representative routes in each of 4 theme/viewport combinations and 26 mounted lab regions at both widths (52 PNGs). Inspect actual PNGs and use the compiled preview for remaining interactions.\n',encoding='utf-8')
             browser.close()
     finally:server.shutdown();server.server_close()

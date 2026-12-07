@@ -23,7 +23,7 @@ def exercise(page):
     def reset():
         lab.get_by_role('button',name='Сброс').click()
         assert lab.locator('[data-feedback]').inner_text()==''
-    choose('transform-editor');set_range('rZ',90);assert metric('Центр')=='(2; 0; 0)';select('order','TSR');assert metric('Центр')=='(0; 2; 0)';success();reset();set_range('tX',0);set_range('rX',90);set_range('rY',90);assert metric('Точка (1;0;0)')=='(0; 0; -1)';select('rotationOrder','YXZ');assert metric('Точка (1;0;0)')=='(0; 1; 0)';reset();set_range('sX',0);assert metric('Точка (1;0;0)')=='(2; 0; 0)';reset()
+    choose('transform-editor');assert lab.locator('svg text[paint-order="stroke fill"][stroke="#111b26"]').count()>0;set_range('rZ',90);assert metric('Центр')=='(2; 0; 0)';select('order','TSR');assert metric('Центр')=='(0; 2; 0)';success();reset();set_range('tX',0);set_range('rX',90);set_range('rY',90);assert metric('Точка (1;0;0)')=='(0; 0; -1)';select('rotationOrder','YXZ');assert metric('Точка (1;0;0)')=='(0; 1; 0)';reset();set_range('sX',0);assert metric('Точка (1;0;0)')=='(2; 0; 0)';reset()
     choose('scene-graph');set_range('parentYaw',90);assert metric('Мировая позиция')=='(1; 0; -2)';success();select('parent','root');assert metric('Мировая позиция')=='(2; 0; 0)';reset()
     choose('local-world');assert metric('Мировая позиция')=='Скрыта до прогноза';lab.get_by_role('button',name='Проверить').click();assert lab.locator('[data-feedback]').inner_text().startswith('Пока нет');set_range('parentY',1);set_range('parentScale',2);set_range('parentYaw',90);set_range('childX',1);set_range('childZ',1)
     for key,v in [('guessX','3'),('guessY','1'),('guessZ','-2')]:lab.locator(f'[data-key="{key}"]').fill(v)
