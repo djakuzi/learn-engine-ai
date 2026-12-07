@@ -4,7 +4,7 @@
 
 [Карта обучения](docs/learning/index.md) · [Учебная программа](docs/project/curriculum/index.md) · [Roadmap](docs/project/workflow/roadmap.md) · [Архитектура сайта](docs/apps/documentation/index.md)
 
-Статус: **preview**. Написаны все 50 тем Beginner, созданы исходники всех 26 лабораторий, включая итоговую игру Crystal Collector. 26 автономных лабораторий (SVG/HTML/Canvas 2D) проверены поэтапно в Chromium; Three.js First Scene и Three.js-адаптер итоговой игры требуют отдельной WebGL-проверки. Docusaurus и установка зависимостей не подтверждены (npm Registry недоступен). Все уроки остаются in-progress до полной приёмки. [Отчёт релизной проверки](docs/project/workflow/sections/release-verification.md).
+Статус: **release candidate**. Реализованы 50 уроков Beginner, 26 лабораторий, 31 редактор JavaScript и итоговая игра Crystal Collector. На коммите `c5816d6` все три CI workflow и 12 стадий production-приёмки прошли успешно; проверенный lock-файл сохранён коммитом `0b86c43`. Воспроизводимая проверка на зафиксированных зависимостях и финальное образовательное/визуальное ревью ещё открыты. Публикация не выполнена. [Отчёт релизной проверки](docs/project/workflow/sections/release-verification.md).
 
 ## Проверки без сторонних зависимостей
 
@@ -39,14 +39,14 @@ python tools/project/browser-crystal.py
 ## Сайт и 3D-пример
 
 ```sh
-npm install     # первичная установка до появления lock-файла
+npm ci          # установка по зафиксированному lock-файлу
 npm run dev
 npm run build
 npm run example:first-scene
 npm run example:crystal-collector
 ```
 
-После успешной установки сохранить `package-lock.json`; далее использовать `npm ci`. Не выдавать неподтверждённую сборку за готовую. Публикация только после согласования.
+Не перегенерировать проверенный `package-lock.json` при обычной установке. Не выдавать неподтверждённую сборку за готовую. Публикация только после согласования.
 
 ## Единый автономный предпросмотр Beginner
 

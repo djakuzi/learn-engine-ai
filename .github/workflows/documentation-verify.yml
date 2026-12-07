@@ -21,7 +21,9 @@ jobs:
       - run: pip install playwright==1.57.0
       - run: python -m playwright install --with-deps chromium
       - name: Production acceptance (no publication)
-        run: node tools/project/production-acceptance.mjs --diagnostic-lock --out release-evidence
+        run: node tools/project/production-acceptance.mjs --out release-evidence
+      - name: Verify reproducible acceptance evidence
+        run: node tools/project/verify-acceptance-evidence.mjs release-evidence
       - name: Save acceptance evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -29,7 +31,7 @@ jobs:
           name: production-acceptance-evidence
           path: release-evidence
           if-no-files-found: warn
-      - name: Save diagnostic lockfile
+      - name: Save committed lockfile
         if: always()
         uses: actions/upload-artifact@v4
         with:
