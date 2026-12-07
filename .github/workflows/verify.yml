@@ -20,3 +20,6 @@ jobs:
         working-directory: apps/documentation
       - run: npm run verify
         working-directory: apps/documentation
+      - name: Audit high and critical vulnerabilities
+        run: npm audit --audit-level=high
+        working-directory: apps/documentation

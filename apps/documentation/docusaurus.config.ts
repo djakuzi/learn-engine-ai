@@ -16,8 +16,9 @@ const config: Config = {
   markdown: { mermaid: true, format: 'detect', hooks: { onBrokenMarkdownLinks: 'throw' } },
   presets: [['classic', {
     docs: { path: '../../docs', routeBasePath: 'docs', sidebarPath: './sidebars.cjs',
+      numberPrefixParser: false,
       exclude: ['**/AGENTS.md'],
-      editUrl: ({ docPath }) => 'https://github.com/' + repository + '/edit/main/docs/' + docPath,
+      editUrl: ({ docPath }: { docPath: string }) => 'https://github.com/' + repository + '/edit/main/docs/' + docPath,
     },
     blog: false,
     theme: { customCss: './src/css/custom.css' },
@@ -25,7 +26,7 @@ const config: Config = {
   themes: [
     '@docusaurus/theme-mermaid',
     ['@easyops-cn/docusaurus-search-local', { hashed: true, indexDocs: true,
-      indexBlog: false, indexPages: false, docsRouteBasePath: '/docs',
+      indexBlog: false, indexPages: false, docsRouteBasePath: '/docs', docsDir: '../../docs',
       language: ['en', 'ru'], highlightSearchTermsOnTargetPage: true }],
   ],
   themeConfig: {

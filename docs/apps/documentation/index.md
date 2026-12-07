@@ -16,4 +16,4 @@ verify = проверка графа, Node tests, TypeScript config, production 
 
 ## GitHub Pages
 
-Владелец: Settings → Pages → Source: GitHub Actions. Workflow deploy запускается вручную из main, после разрешения публикации; затем можно согласовать автоматический запуск на push. URL и baseUrl вычисляются из GITHUB_REPOSITORY (локально fallback Learn Engine); для custom domain задать SITE_URL и BASE_URL. Build не отключает broken links. Не запускать workflow без разрешения. Если Pages ещё не настроен, приложение можно собирать и проверять в CI без публикации.
+Владелец: Settings → Pages → Source: GitHub Actions. Workflow deploy запускается вручную из main, после разрешения публикации; затем можно согласовать автоматический запуск на push. URL и baseUrl вычисляются из GITHUB_REPOSITORY (локально fallback Learn Engine); для custom domain задать SITE_URL и BASE_URL. Build не отключает broken links. CI и Pages дополнительно выполняют npm audit --audit-level=high; высокие и критические advisory блокируют публикацию. Не запускать workflow без разрешения. Если Pages ещё не настроен, приложение можно собирать и проверять в CI без публикации.
