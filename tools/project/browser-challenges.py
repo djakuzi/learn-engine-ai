@@ -32,7 +32,16 @@ with TemporaryDirectory() as tmp:
                 frame.locator('#code').fill('function {');frame.locator('#run').click();frame.locator('li.fail').wait_for();assert 'Выполнение кода' in frame.locator('#results').inner_text()
                 frame.locator('#code').fill('while(true) {}');frame.locator('#run').click();frame.locator('li.fail').filter(has_text='Лимит времени').wait_for(timeout=5000)
                 frame.locator('#run').click();frame.locator('#stop').click();assert 'остановлено' in frame.locator('#status').inner_text();frame.locator('#reset').click()
-            page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth');assert frame.locator('body').evaluate('el=>el.scrollWidth<=el.clientWidth');page.set_viewport_size({'width':1360,'height':900})
+            page.set_viewport_size({'width':390,'height':844})
+            child=iframe.element_handle().content_frame()
+            # The iframe receives its resize asynchronously; wait for its layout, not a fixed delay.
+            page.wait_for_function('document.documentElement.scrollWidth <= innerWidth')
+            try:
+                child.wait_for_function('document.body.scrollWidth <= document.body.clientWidth && innerWidth <= 390',timeout=3000)
+            except Exception as e:
+                metrics=child.evaluate('()=>({viewport:innerWidth,body:document.body.clientWidth,scroll:document.body.scrollWidth,overflow:[...document.body.querySelectorAll("*")].filter(el=>el.getBoundingClientRect().right>innerWidth).map(el=>({tag:el.tagName,id:el.id,right:el.getBoundingClientRect().right}))})')
+                raise AssertionError((spec['id'],metrics)) from e
+            page.set_viewport_size({'width':1360,'height':900})
             open_button.click();assert page.locator('iframe').count()==0
             print(f'PASS: {spec["id"]} ({n} assertions)',flush=True)
         assert not errors,errors
