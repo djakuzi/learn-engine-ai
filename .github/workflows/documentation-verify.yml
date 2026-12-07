@@ -21,6 +21,8 @@ jobs:
       - run: pip install playwright==1.57.0
       - run: python -m playwright install --with-deps chromium
       - name: Production acceptance (no publication)
+        env:
+          VISUAL_EVIDENCE_DIR: ${{ runner.temp }}/visual-evidence
         run: node tools/project/production-acceptance.mjs --out release-evidence
       - name: Verify reproducible acceptance evidence
         run: node tools/project/verify-acceptance-evidence.mjs release-evidence
@@ -30,6 +32,13 @@ jobs:
         with:
           name: production-acceptance-evidence
           path: release-evidence
+          if-no-files-found: warn
+      - name: Save visual review material
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-review-material
+          path: ${{ runner.temp }}/visual-evidence
           if-no-files-found: warn
       - name: Save committed lockfile
         if: always()

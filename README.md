@@ -4,7 +4,7 @@
 
 [Карта обучения](docs/learning/index.md) · [Учебная программа](docs/project/curriculum/index.md) · [Roadmap](docs/project/workflow/roadmap.md) · [Архитектура сайта](docs/apps/documentation/index.md)
 
-Статус: **release candidate**. Реализованы 50 уроков Beginner, 26 лабораторий, 31 редактор JavaScript и итоговая игра Crystal Collector. На коммите `c5816d6` все три CI workflow и 12 стадий production-приёмки прошли успешно; проверенный lock-файл сохранён коммитом `0b86c43`. Воспроизводимая проверка на зафиксированных зависимостях и финальное образовательное/визуальное ревью ещё открыты. Публикация не выполнена. [Отчёт релизной проверки](docs/project/workflow/sections/release-verification.md).
+Статус: **release candidate / final acceptance**. Реализованы 50 уроков Beginner, 26 лабораторий, 31 редактор JavaScript и итоговая игра Crystal Collector. Воспроизводимая production-приёмка и все три workflow подтверждены для `cc8bafc`; на `98259a6` авторское ревью всех 50 уроков завершено и 200/200 core tests прошли. Полная техническая приёмка актуального дерева, независимое образовательное и визуальное ревью ещё открыты. Публикация не выполнена. [Отчёт релизной проверки](docs/project/workflow/sections/release-verification.md).
 
 ## Проверки без сторонних зависимостей
 

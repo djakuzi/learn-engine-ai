@@ -30,6 +30,10 @@ with TemporaryDirectory() as tmp:
         with sync_playwright() as p:
             browser=p.chromium.launch(executable_path=environ.get('CHROMIUM_PATH') or None,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
             page=browser.new_page(viewport={'width':1360,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+            visual=Path(environ['VISUAL_EVIDENCE_DIR']) if environ.get('VISUAL_EVIDENCE_DIR') else None
+            if visual:
+                visual.mkdir(parents=True,exist_ok=True)
+                (visual/'labs').mkdir(exist_ok=True)
             def assert_viewport(label):
                 try:
                     page.wait_for_function('document.documentElement.scrollWidth <= innerWidth',timeout=3000)
@@ -74,6 +78,8 @@ with TemporaryDirectory() as tmp:
                     if lab['id']=='crystal-collector':
                         exercise_round(page,section.locator('.crystal-game'));assert canvas.evaluate('(c)=>window.__learnGL.some(r=>r.canvas===c&&r.draws>0&&!r.gl.isContextLost()&&r.gl.getError()===r.gl.NO_ERROR)')
                     page.set_viewport_size({'width':390,'height':844});assert_viewport(lab['id']);page.set_viewport_size({'width':1360,'height':900})
+                if visual:
+                    section.screenshot(path=str(visual/'labs'/f"{lab['id']}.png"),animations='disabled')
                 section.get_by_role('button',name='Закрыть лабораторию',exact=True).click();assert not section.locator('canvas').count(),lab['id']
                 if lab['id'] in ('first-scene','crystal-collector'):
                     page.wait_for_function('window.__learnGL.every(r=>!r.canvas.isConnected&&r.gl.isContextLost())')
@@ -86,5 +92,24 @@ with TemporaryDirectory() as tmp:
             assert page.goto(origin+'assessment/').ok;page.locator('#note-architecture').wait_for();page.locator('#note-architecture').fill('Проверено в тесте');page.locator('.assessment-check input').first.check();page.get_by_role('status').filter(has_text='1 / 10').wait_for();page.reload();expect(page.locator('#note-architecture')).to_have_value('Проверено в тесте');expect(page.locator('.assessment-check input').first).to_be_checked()
             page.set_viewport_size({'width':390,'height':844});assert_viewport('assessment');assert not errors,errors
             print(f'PASS: production build, {len(lessons)} lessons, {len(labs)} lab mounts, two WebGL scenes with real draw calls and context cleanup, {len(challenges)} editable challenges / {sum(map(len,expected.values()))} exact assertions, full game round, real storage reload, mobile width')
+            if visual:
+                # Review material, not proof of manual approval. Fresh context for each theme and width.
+                sample=[('home',''),('learning','docs/learning/'),('practice','labs/'),('assessment','assessment/')]
+                for module in manifest['levels'][0]['modules']:
+                    lesson=next(l for l in lessons if l['module']==module)
+                    sample.append((lesson['id'],'docs/'+lesson['document'].removeprefix('docs/').removesuffix('.md')+'/'))
+                for theme in ('light','dark'):
+                    for width,height in ((390,844),(1360,900)):
+                        directory=visual/f'{theme}-{width}';directory.mkdir(exist_ok=True)
+                        review=browser.new_page(viewport={'width':width,'height':height},color_scheme=theme)
+                        try:
+                            for name,path in sample:
+                                assert review.goto(origin+path).ok,name
+                                review.locator('h1').first.wait_for()
+                                review.wait_for_function('(theme)=>document.documentElement.dataset.theme===theme',arg=theme)
+                                review.evaluate('document.fonts.ready')
+                                review.screenshot(path=str(directory/f'{name}.png'),animations='disabled')
+                        finally:review.close()
+                (visual/'README.txt').write_text('Visual review material, not approval. 14 representative routes in each of 4 theme/viewport combinations and 26 mounted lab regions. Inspect actual PNGs and use the compiled preview for remaining interactions.\n',encoding='utf-8')
             browser.close()
     finally:server.shutdown();server.server_close()

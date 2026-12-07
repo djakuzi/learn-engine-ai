@@ -1,6 +1,6 @@
 # Приёмка первого релиза — Phase 16–17
 
-Статус: **RELEASE CANDIDATE**. Актуальный результат — Phase 37–38 в конце документа; предыдущие записи сохранены как история диагностических проверок.
+Статус: **RELEASE CANDIDATE**. Актуальный результат — Phase 47 в конце документа; предыдущие записи сохранены как история диагностических проверок.
 
 ## Фактические результаты
 
@@ -85,3 +85,9 @@ Workflow **Documentation / Verify** вызывает тот же сценари�
 На коммите `c5816d6903f3ce1abc56a0a973f25d702fdb7b34` все три workflow успешно завершены: [Core](https://github.com/djakuzi/learn-engine-ai/actions/runs/47914704732), [Offline](https://github.com/djakuzi/learn-engine-ai/actions/runs/47914704925), [Documentation](https://github.com/djakuzi/learn-engine-ai/actions/runs/47914704694). Отчёт schema 2 содержит 12 успешных стадий, stable sources, `initialLock=false`, `reproducibleInput=false`. 188 core-тестов, 70 маршрутов, 50 уроков, 26 монтирований лабораторий, 31 редактор и 96 точных проверок решений, две WebGL-сцены с draw calls и освобождением контекстов, полный игровой раунд, реальное HTTP-хранилище, мобильная ширина. Аудит: 0 high/critical, 20 moderate и 6 low; не означает отсутствие уязвимостей. WebGL проверен в Chromium со SwiftShader, не на всех физических GPU. Артефакты и журналы проверенного CI доступны в указанном run.
 
 Одноразовый workflow [Import verified lockfile](https://github.com/djakuzi/learn-engine-ai/actions/runs/47915825839) проверил хеши исходников и журналов и сохранил lock-файл в коммите `0b86c4364de92d1213871bb72e11cf6242053f18`. Одноразовый workflow удалён после выполнения; текущая production-приёмка требует существующий lock-файл и дополнительно проверяет evidence без диагностического режима. Статусы Beginner, уроков и лабораторий пока in-progress: независимое ручное/образовательное ревью не подтверждено. Публикация не выполнена.
+
+## Phase 47 — Final Acceptance / evidence preparation
+
+На `cc8bafc` подтверждены все три workflow, включая [Documentation / Verify](https://github.com/djakuzi/learn-engine-ai/actions/runs/47937116578): production acceptance и проверка воспроизводимых evidence завершились успешно. На `98259a6` завершено авторское ревью 50/50 уроков; [Core / Verify](https://github.com/djakuzi/learn-engine-ai/actions/runs/47937616685) подтверждает 200/200 тестов, 50 уроков, 26 исходников примеров. Offline и Documentation этого коммита на момент сверки выполнялись. Это не техническое доказательство для нового дерева.
+
+Синхронизированы README, roadmap и handoff. В Documentation / Verify добавлен отдельный артефакт visual-review-material: PNG всех 26 смонтированных лабораторий и 14 репрезентативных страниц в светлой/тёмной теме при ширинах 390 и 1360. Сбор выполняется из production preview, без публикации; скриншоты не считаются результатом ручного ревью. Новый сценарий ещё требует проверки CI и фактического просмотра PNG. Для ручной приёмки дополнительно проверить оставшиеся уроки, поиск, фокус, читаемость формул и редакторов, игровой раунд и восстановление данных. Независимая образовательная приёмка, физические GPU и активация Codex skills не подтверждены. Beginner и его 50 уроков/26 лабораторий остаются in-progress; Release Gate не ослаблен. Публикация не выполнялась.
