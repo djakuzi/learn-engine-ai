@@ -4,7 +4,7 @@ slug: /learning/01-beginner/camera-and-rendering/sections/fov/
 
 # Field of View и aspect ratio
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Перспектива и ортографическая проекция](projection.md) · [Углы, градусы и радианы](../../game-mathematics/sections/angles.md).
 

@@ -3,7 +3,7 @@
   "laboratories": [
     {
       "id": "game-state",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Почему состояние игры не должно зависеть от mesh?",
       "controls": [
         "state value",
@@ -22,7 +22,7 @@
     },
     {
       "id": "first-scene",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Какие элементы нужны, чтобы увидеть объект?",
       "controls": [
         "object count",
@@ -40,7 +40,7 @@
     },
     {
       "id": "scene-lifecycle",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Что остаётся после удаления объекта или сцены?",
       "controls": [
         "mount",
@@ -61,7 +61,7 @@
     },
     {
       "id": "xyz-playground",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Как координаты определяют положение в 3D?",
       "controls": [
         "x",
@@ -81,7 +81,7 @@
     },
     {
       "id": "coordinate-systems",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Чем различается ориентация базиса?",
       "controls": [
         "handedness",
@@ -99,7 +99,7 @@
     },
     {
       "id": "vector-editor",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Как компоненты и длина связаны с геометрией?",
       "controls": [
         "x",
@@ -120,7 +120,7 @@
     },
     {
       "id": "vector-operations",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Что происходит при сложении и вычитании?",
       "controls": [
         "vector A",
@@ -139,7 +139,7 @@
     },
     {
       "id": "normalization",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Почему нормализация исправляет различие скоростей по направлению?",
       "controls": [
         "x",
@@ -159,7 +159,7 @@
     },
     {
       "id": "distance",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Почему расстояние не равно разности координат по одной оси?",
       "controls": [
         "point A",
@@ -178,7 +178,7 @@
     },
     {
       "id": "trigonometry",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Как угол превращается в направление?",
       "controls": [
         "angle",
@@ -198,7 +198,7 @@
     },
     {
       "id": "interpolation",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Как найти положение между двумя точками?",
       "controls": [
         "point A",
@@ -217,7 +217,7 @@
     },
     {
       "id": "transform-editor",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Почему порядок преобразований имеет значение?",
       "controls": [
         "translation",
@@ -239,7 +239,7 @@
     },
     {
       "id": "scene-graph",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Как родитель влияет на потомков?",
       "controls": [
         "parent transform",
@@ -257,7 +257,7 @@
     },
     {
       "id": "local-world",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Почему локальная позиция отличается от мировой?",
       "controls": [
         "parent transform",
@@ -275,7 +275,7 @@
     },
     {
       "id": "geometry-inspector",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Как вершины и грани формируют форму?",
       "controls": [
         "primitive type",
@@ -293,7 +293,7 @@
     },
     {
       "id": "material-editor",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Почему одинаковая геометрия может выглядеть по-разному?",
       "controls": [
         "color", "opacity", "wireframe"
@@ -309,7 +309,7 @@
     },
     {
       "id": "camera-playground",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Как камера изменяет изображение и управление обзором?",
       "controls": [
         "projection",
@@ -332,7 +332,7 @@
     },
     {
       "id": "fov-playground",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Почему изменение FOV не равно перемещению камеры?",
       "controls": [
         "FOV",
@@ -350,7 +350,7 @@
     },
     {
       "id": "clipping-planes",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Почему объект исчезает при изменении near/far?",
       "controls": [
         "near",
@@ -368,7 +368,7 @@
     },
     {
       "id": "light-playground",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Как освещение зависит от материала и направления света?",
       "controls": [
         "light direction",
@@ -386,7 +386,7 @@
     },
     {
       "id": "game-loop",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Что происходит при update и render и при остановке цикла?",
       "controls": [
         "play",
@@ -413,7 +413,7 @@
     },
     {
       "id": "fps-comparison",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Почему шаг на кадр не сохраняет скорость?",
       "controls": [
         "simulated FPS",
@@ -433,7 +433,7 @@
     },
     {
       "id": "input-inspector",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Чем удержание отличается от события нажатия?",
       "controls": [
         "keyboard",
@@ -458,7 +458,7 @@
     },
     {
       "id": "movement",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Как скорость и направление определяют перемещение?",
       "controls": [
         "direction",
@@ -483,7 +483,7 @@
     },
     {
       "id": "diagonal-movement",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Почему W+D ускоряет персонажа без нормализации?",
       "controls": [
         "input axes",
@@ -506,7 +506,7 @@
     },
     {
       "id": "crystal-collector",
-      "status": "in-progress",
+      "status": "ready",
       "question": "Как связать все знания Beginner в одной игре?",
       "controls": [
         "keyboard",

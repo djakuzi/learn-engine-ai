@@ -4,7 +4,7 @@ slug: /learning/01-beginner/camera-and-rendering/sections/projection/
 
 # Перспектива и ортографическая проекция
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Первая 3D-сцена](../../first-3d-scene/sections/scene-bootstrap.md) · [Локальные и мировые координаты](../../transformations/sections/local-world.md).
 

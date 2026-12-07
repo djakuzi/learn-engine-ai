@@ -4,7 +4,7 @@ slug: /learning/01-beginner/movement-and-input/sections/keyboard/
 
 # Состояние клавиатуры
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Game Loop и requestAnimationFrame](../../game-time/sections/loop.md).
 

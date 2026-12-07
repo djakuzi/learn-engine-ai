@@ -4,7 +4,7 @@ slug: /learning/01-beginner/game-objects/sections/geometry/
 
 # Геометрия и примитивы
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Первая 3D-сцена](../../first-3d-scene/sections/scene-bootstrap.md) · [Позиция точки и объекта](../../3d-space/sections/position.md).
 

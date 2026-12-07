@@ -4,7 +4,7 @@ slug: /learning/01-beginner/camera-and-rendering/sections/clipping/
 
 # Near и far clipping planes
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Перспектива и ортографическая проекция](projection.md).
 

@@ -4,7 +4,7 @@ slug: /learning/01-beginner/camera-and-rendering/sections/viewport/
 
 # Viewport, разрешение и pixel ratio
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Field of View и aspect ratio](fov.md) · [Жизненный цикл сцены](../../first-3d-scene/sections/scene-lifecycle.md).
 

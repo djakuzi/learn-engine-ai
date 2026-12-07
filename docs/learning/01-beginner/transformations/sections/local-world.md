@@ -4,7 +4,7 @@ slug: /learning/01-beginner/transformations/sections/local-world/
 
 # Локальные и мировые координаты
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Иерархия объектов и Scene Graph](scene-graph.md) · [Позиция точки и объекта](../../3d-space/sections/position.md).
 

@@ -4,7 +4,7 @@ slug: /learning/01-beginner/first-game/sections/arena/
 
 # Арена и размещение кристаллов
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [План игры](game-design.md), [Локальные и мировые координаты](../../transformations/sections/local-world.md), [Материалы](../../game-objects/sections/material.md).
 

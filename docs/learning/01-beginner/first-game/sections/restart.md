@@ -4,7 +4,7 @@ slug: /learning/01-beginner/first-game/sections/restart/
 
 # Перезапуск и итоговый проект
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Счёт и победа](score.md), [Пауза](../../game-time/sections/pause-resume.md), [Жизненный цикл объектов](../../game-objects/sections/object-lifecycle.md).
 

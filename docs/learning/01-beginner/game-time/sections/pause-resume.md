@@ -4,7 +4,7 @@ slug: /learning/01-beginner/game-time/sections/pause-resume/
 
 # Пауза, возобновление и большие интервалы
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Delta time](delta-time.md) · [Жизненный цикл сцены](../../first-3d-scene/sections/scene-lifecycle.md).
 

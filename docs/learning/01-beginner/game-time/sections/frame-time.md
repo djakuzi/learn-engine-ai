@@ -4,7 +4,7 @@ slug: /learning/01-beginner/game-time/sections/frame-time/
 
 # Кадры, FPS и frame time
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Как формируется изображение](../../camera-and-rendering/sections/render-overview.md) · [Скалярные величины](../../game-mathematics/sections/scalars.md).
 

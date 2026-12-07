@@ -4,7 +4,7 @@ slug: /learning/01-beginner/transformations/sections/rotation/
 
 # Вращение и Euler angles
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Углы, градусы и радианы](../../game-mathematics/sections/angles.md) · [Ориентация системы координат](../../3d-space/sections/handedness.md).
 

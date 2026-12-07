@@ -4,7 +4,7 @@ slug: /learning/01-beginner/movement-and-input/sections/velocity/
 
 # Позиция, скорость и направление
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Нормализация вектора](../../game-mathematics/sections/normalization.md) · [Delta time и независимость от FPS](../../game-time/sections/delta-time.md).
 

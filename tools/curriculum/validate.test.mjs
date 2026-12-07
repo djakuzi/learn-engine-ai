@@ -13,9 +13,9 @@ test('rejects missing prerequisites', () => { const m = copy(); m.lessons[1].pre
 test('rejects forward prerequisites', () => { const m = copy(); m.lessons[0].prerequisites = [m.lessons.at(-1).id]; hasError(m, /must precede lesson/); });
 test('detects cycles', () => { const m = copy(); m.lessons[0].prerequisites = [m.lessons[1].id]; hasError(m, /Cyclic prerequisite/); });
 test('rejects nonexistent ready documents', () => { const m = copy(); m.lessons[0].status = 'ready'; hasError(m, /ready document does not exist/, {fileExists: () => false}); });
-test('rejects ready lesson with planned prerequisite', () => { const m = copy(); m.lessons[1].status = 'ready'; hasError(m, /depends on non-ready/, {fileExists: () => true}); });
+test('rejects ready lesson with planned prerequisite', () => { const m = copy(); m.lessons[0].status = 'planned'; m.lessons[1].status = 'ready'; hasError(m, /depends on non-ready/, {fileExists: () => true}); });
 test('allows ready lesson with ready prerequisites', () => { const m = copy(); m.lessons[0].status = m.lessons[1].status = 'ready'; assert.deepEqual(validateManifest(m,{fileExists: () => true}),[]); });
 test('rejects path traversal', () => { const m = copy(); m.lessons[0].document = 'docs/learning/01-beginner/introduction/sections/../../../../outside.md'; hasError(m, /invalid document path/); });
-test('rejects incomplete ready level', () => { const m = copy(); m.levels[0].status = 'ready'; hasError(m, /incomplete module/); });
+test('rejects incomplete ready level', () => { const m = copy(); m.levels[0].status = 'ready'; m.lessons.at(-1).status = 'in-progress'; hasError(m, /incomplete module/); });
 test('rejects unknown optional links', () => { const m = copy(); m.lessons[0].related = ['L01-missing']; hasError(m, /invalid related\/extends/); });
 test('requires exactly six ordered levels', () => { const m = copy(); m.levels.pop(); hasError(m, /Exactly six levels/); });

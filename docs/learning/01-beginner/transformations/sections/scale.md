@@ -4,7 +4,7 @@ slug: /learning/01-beginner/transformations/sections/scale/
 
 # Масштаб
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Скалярные величины и единицы](../../game-mathematics/sections/scalars.md) · [Позиция точки и объекта](../../3d-space/sections/position.md).
 

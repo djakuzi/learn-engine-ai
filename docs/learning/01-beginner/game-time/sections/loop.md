@@ -4,7 +4,7 @@ slug: /learning/01-beginner/game-time/sections/loop/
 
 # Game Loop и requestAnimationFrame
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Кадры и FPS](frame-time.md) · [Игровые данные и отображение](../../game-objects/sections/object-state.md).
 

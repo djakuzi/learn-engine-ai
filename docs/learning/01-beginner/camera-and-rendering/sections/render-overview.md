@@ -4,7 +4,7 @@ slug: /learning/01-beginner/camera-and-rendering/sections/render-overview/
 
 # Как формируется изображение
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Viewport, разрешение и pixel ratio](viewport.md) · [Базовое освещение сцены](lighting.md).
 

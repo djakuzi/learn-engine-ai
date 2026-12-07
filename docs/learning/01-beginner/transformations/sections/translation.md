@@ -4,7 +4,7 @@ slug: /learning/01-beginner/transformations/sections/translation/
 
 # Перемещение объекта
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Позиция точки и объекта](../../3d-space/sections/position.md) · [Сложение, вычитание и масштабирование](../../game-mathematics/sections/vector-operations.md).
 

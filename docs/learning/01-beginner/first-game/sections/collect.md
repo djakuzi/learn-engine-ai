@@ -4,7 +4,7 @@ slug: /learning/01-beginner/first-game/sections/collect/
 
 # Сбор кристаллов и границы арены
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Арена](arena.md), [Расстояние](../../game-mathematics/sections/distance.md), [Контроллер игрока](../../movement-and-input/sections/player-control.md).
 

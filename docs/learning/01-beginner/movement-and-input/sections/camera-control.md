@@ -4,7 +4,7 @@ slug: /learning/01-beginner/movement-and-input/sections/camera-control/
 
 # Базовое управление камерой
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Положение и направление камеры](../../camera-and-rendering/sections/camera-direction.md) · [Мышь и координаты указателя](mouse.md) · [Delta time и независимость от FPS](../../game-time/sections/delta-time.md) · [Вращение и Euler angles](../../transformations/sections/rotation.md).
 

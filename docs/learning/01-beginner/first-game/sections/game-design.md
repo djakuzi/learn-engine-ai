@@ -4,7 +4,7 @@ slug: /learning/01-beginner/first-game/sections/game-design/
 
 # План Crystal Collector
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Управление игроком](../../movement-and-input/sections/player-control.md), [Жизненный цикл объектов](../../game-objects/sections/object-lifecycle.md), [Свет](../../camera-and-rendering/sections/lighting.md), [Пауза и возобновление](../../game-time/sections/pause-resume.md).
 

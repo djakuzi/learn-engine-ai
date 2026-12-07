@@ -5,7 +5,7 @@
       "id": 1,
       "slug": "beginner",
       "title": "Game Development Foundations",
-      "status": "in-progress",
+      "status": "ready",
       "project": "Crystal Collector",
       "modules": [
         "introduction",
@@ -138,7 +138,7 @@
       "level": 1,
       "module": "introduction",
       "title": "Игра как исполняемая система",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/introduction/sections/game-model.md",
       "prerequisites": [],
       "concepts": [
@@ -159,7 +159,7 @@
       "level": 1,
       "module": "introduction",
       "title": "От событий к непрерывному обновлению",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/introduction/sections/web-vs-game.md",
       "prerequisites": [
         "L01-game-model"
@@ -178,7 +178,7 @@
       "level": 1,
       "module": "introduction",
       "title": "Движок, фреймворк и графическая библиотека",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/introduction/sections/engine-roles.md",
       "prerequisites": [
         "L01-game-model"
@@ -198,7 +198,7 @@
       "level": 1,
       "module": "first-3d-scene",
       "title": "Окружение и запуск примера",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/first-3d-scene/sections/setup.md",
       "prerequisites": [
         "L01-engine-roles"
@@ -218,7 +218,7 @@
       "level": 1,
       "module": "first-3d-scene",
       "title": "Первая 3D-сцена",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/first-3d-scene/sections/scene-bootstrap.md",
       "prerequisites": [
         "L01-setup"
@@ -243,7 +243,7 @@
       "level": 1,
       "module": "first-3d-scene",
       "title": "Жизненный цикл сцены",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/first-3d-scene/sections/scene-lifecycle.md",
       "prerequisites": [
         "L01-scene-bootstrap"
@@ -265,7 +265,7 @@
       "level": 1,
       "module": "3d-space",
       "title": "Трёхмерное пространство и оси",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/3d-space/sections/axes.md",
       "prerequisites": [
         "L01-scene-bootstrap"
@@ -288,7 +288,7 @@
       "level": 1,
       "module": "3d-space",
       "title": "Ориентация системы координат",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/3d-space/sections/handedness.md",
       "prerequisites": [
         "L01-axes"
@@ -309,7 +309,7 @@
       "level": 1,
       "module": "3d-space",
       "title": "Позиция точки и объекта",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/3d-space/sections/position.md",
       "prerequisites": [
         "L01-axes"
@@ -330,7 +330,7 @@
       "level": 1,
       "module": "game-mathematics",
       "title": "Скалярные величины и единицы",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-mathematics/sections/scalars.md",
       "prerequisites": [
         "L01-position"
@@ -350,7 +350,7 @@
       "level": 1,
       "module": "game-mathematics",
       "title": "Векторы и компоненты",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-mathematics/sections/vectors.md",
       "prerequisites": [
         "L01-scalars",
@@ -373,7 +373,7 @@
       "level": 1,
       "module": "game-mathematics",
       "title": "Сложение, вычитание и масштабирование",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-mathematics/sections/vector-operations.md",
       "prerequisites": [
         "L01-vectors"
@@ -396,7 +396,7 @@
       "level": 1,
       "module": "game-mathematics",
       "title": "Длина вектора",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-mathematics/sections/vector-length.md",
       "prerequisites": [
         "L01-vectors",
@@ -419,7 +419,7 @@
       "level": 1,
       "module": "game-mathematics",
       "title": "Нормализация вектора",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-mathematics/sections/normalization.md",
       "prerequisites": [
         "L01-vector-length",
@@ -442,7 +442,7 @@
       "level": 1,
       "module": "game-mathematics",
       "title": "Расстояние между точками",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-mathematics/sections/distance.md",
       "prerequisites": [
         "L01-vector-length",
@@ -464,7 +464,7 @@
       "level": 1,
       "module": "game-mathematics",
       "title": "Углы, градусы и радианы",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-mathematics/sections/angles.md",
       "prerequisites": [
         "L01-scalars",
@@ -487,7 +487,7 @@
       "level": 1,
       "module": "game-mathematics",
       "title": "Sin, cos и tan в игровой геометрии",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-mathematics/sections/trigonometry.md",
       "prerequisites": [
         "L01-angles",
@@ -511,7 +511,7 @@
       "level": 1,
       "module": "game-mathematics",
       "title": "Линейная интерполяция",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-mathematics/sections/interpolation.md",
       "prerequisites": [
         "L01-vector-operations",
@@ -534,7 +534,7 @@
       "level": 1,
       "module": "transformations",
       "title": "Перемещение объекта",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/transformations/sections/translation.md",
       "prerequisites": [
         "L01-position",
@@ -556,7 +556,7 @@
       "level": 1,
       "module": "transformations",
       "title": "Вращение и Euler angles",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/transformations/sections/rotation.md",
       "prerequisites": [
         "L01-angles",
@@ -580,7 +580,7 @@
       "level": 1,
       "module": "transformations",
       "title": "Масштаб",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/transformations/sections/scale.md",
       "prerequisites": [
         "L01-scalars",
@@ -603,7 +603,7 @@
       "level": 1,
       "module": "transformations",
       "title": "Transform и порядок преобразований",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/transformations/sections/transform.md",
       "prerequisites": [
         "L01-translation",
@@ -627,7 +627,7 @@
       "level": 1,
       "module": "transformations",
       "title": "Иерархия объектов и Scene Graph",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/transformations/sections/scene-graph.md",
       "prerequisites": [
         "L01-transform",
@@ -650,7 +650,7 @@
       "level": 1,
       "module": "transformations",
       "title": "Локальные и мировые координаты",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/transformations/sections/local-world.md",
       "prerequisites": [
         "L01-scene-graph",
@@ -673,7 +673,7 @@
       "level": 1,
       "module": "game-objects",
       "title": "Геометрия и примитивы",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-objects/sections/geometry.md",
       "prerequisites": [
         "L01-scene-bootstrap",
@@ -699,7 +699,7 @@
       "level": 1,
       "module": "game-objects",
       "title": "Материалы и внешний вид",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-objects/sections/material.md",
       "prerequisites": [
         "L01-geometry",
@@ -722,7 +722,7 @@
       "level": 1,
       "module": "game-objects",
       "title": "Игровой объект и его представление",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-objects/sections/object-state.md",
       "prerequisites": [
         "L01-game-model",
@@ -746,7 +746,7 @@
       "level": 1,
       "module": "game-objects",
       "title": "Создание и удаление игровых объектов",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-objects/sections/object-lifecycle.md",
       "prerequisites": [
         "L01-object-state",
@@ -769,7 +769,7 @@
       "level": 1,
       "module": "camera-and-rendering",
       "title": "Перспектива и ортографическая проекция",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/camera-and-rendering/sections/projection.md",
       "prerequisites": [
         "L01-scene-bootstrap",
@@ -792,7 +792,7 @@
       "level": 1,
       "module": "camera-and-rendering",
       "title": "Field of View и aspect ratio",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/camera-and-rendering/sections/fov.md",
       "prerequisites": [
         "L01-projection",
@@ -815,7 +815,7 @@
       "level": 1,
       "module": "camera-and-rendering",
       "title": "Near и far clipping planes",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/camera-and-rendering/sections/clipping.md",
       "prerequisites": [
         "L01-projection"
@@ -838,7 +838,7 @@
       "level": 1,
       "module": "camera-and-rendering",
       "title": "Положение и направление камеры",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/camera-and-rendering/sections/camera-direction.md",
       "prerequisites": [
         "L01-local-world",
@@ -860,7 +860,7 @@
       "level": 1,
       "module": "camera-and-rendering",
       "title": "Viewport, разрешение и pixel ratio",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/camera-and-rendering/sections/viewport.md",
       "prerequisites": [
         "L01-fov",
@@ -884,7 +884,7 @@
       "level": 1,
       "module": "camera-and-rendering",
       "title": "Базовое освещение сцены",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/camera-and-rendering/sections/lighting.md",
       "prerequisites": [
         "L01-material",
@@ -908,7 +908,7 @@
       "level": 1,
       "module": "camera-and-rendering",
       "title": "Как формируется изображение",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/camera-and-rendering/sections/render-overview.md",
       "prerequisites": [
         "L01-viewport",
@@ -928,7 +928,7 @@
       "level": 1,
       "module": "game-time",
       "title": "Кадры, FPS и frame time",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-time/sections/frame-time.md",
       "prerequisites": [
         "L01-render-overview",
@@ -952,7 +952,7 @@
       "level": 1,
       "module": "game-time",
       "title": "Game Loop и requestAnimationFrame",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-time/sections/loop.md",
       "prerequisites": [
         "L01-frame-time",
@@ -976,7 +976,7 @@
       "level": 1,
       "module": "game-time",
       "title": "Delta time и независимость от FPS",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-time/sections/delta-time.md",
       "prerequisites": [
         "L01-loop",
@@ -999,7 +999,7 @@
       "level": 1,
       "module": "game-time",
       "title": "Пауза, возобновление и большие интервалы",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/game-time/sections/pause-resume.md",
       "prerequisites": [
         "L01-delta-time",
@@ -1022,7 +1022,7 @@
       "level": 1,
       "module": "movement-and-input",
       "title": "Позиция, скорость и направление",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/movement-and-input/sections/velocity.md",
       "prerequisites": [
         "L01-normalization",
@@ -1045,7 +1045,7 @@
       "level": 1,
       "module": "movement-and-input",
       "title": "Состояние клавиатуры",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/movement-and-input/sections/keyboard.md",
       "prerequisites": [
         "L01-loop"
@@ -1067,7 +1067,7 @@
       "level": 1,
       "module": "movement-and-input",
       "title": "Мышь и координаты указателя",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/movement-and-input/sections/mouse.md",
       "prerequisites": [
         "L01-viewport",
@@ -1090,7 +1090,7 @@
       "level": 1,
       "module": "movement-and-input",
       "title": "Диагональное движение",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/movement-and-input/sections/diagonal.md",
       "prerequisites": [
         "L01-velocity",
@@ -1113,7 +1113,7 @@
       "level": 1,
       "module": "movement-and-input",
       "title": "Базовое управление камерой",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/movement-and-input/sections/camera-control.md",
       "prerequisites": [
         "L01-camera-direction",
@@ -1137,7 +1137,7 @@
       "level": 1,
       "module": "movement-and-input",
       "title": "Управление игровым объектом",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/movement-and-input/sections/player-control.md",
       "prerequisites": [
         "L01-diagonal",
@@ -1160,7 +1160,7 @@
       "level": 1,
       "module": "first-game",
       "title": "План Crystal Collector",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/first-game/sections/game-design.md",
       "prerequisites": [
         "L01-player-control",
@@ -1182,7 +1182,7 @@
       "level": 1,
       "module": "first-game",
       "title": "Арена и размещение кристаллов",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/first-game/sections/arena.md",
       "prerequisites": [
         "L01-game-design",
@@ -1205,7 +1205,7 @@
       "level": 1,
       "module": "first-game",
       "title": "Сбор кристаллов и границы арены",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/first-game/sections/collect.md",
       "prerequisites": [
         "L01-arena",
@@ -1229,7 +1229,7 @@
       "level": 1,
       "module": "first-game",
       "title": "Счёт и завершение игры",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/first-game/sections/score.md",
       "prerequisites": [
         "L01-collect",
@@ -1252,7 +1252,7 @@
       "level": 1,
       "module": "first-game",
       "title": "Перезапуск и итоговый проект",
-      "status": "in-progress",
+      "status": "ready",
       "document": "docs/learning/01-beginner/first-game/sections/restart.md",
       "prerequisites": [
         "L01-score",

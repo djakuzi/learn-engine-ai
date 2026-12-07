@@ -4,7 +4,7 @@ slug: /learning/01-beginner/transformations/sections/scene-graph/
 
 # Иерархия объектов и Scene Graph
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Transform и порядок преобразований](transform.md) · [Первая 3D-сцена](../../first-3d-scene/sections/scene-bootstrap.md).
 

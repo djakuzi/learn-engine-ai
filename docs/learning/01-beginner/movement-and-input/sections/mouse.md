@@ -4,7 +4,7 @@ slug: /learning/01-beginner/movement-and-input/sections/mouse/
 
 # Мышь и координаты указателя
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Viewport, разрешение и pixel ratio](../../camera-and-rendering/sections/viewport.md) · [Состояние клавиатуры](keyboard.md).
 

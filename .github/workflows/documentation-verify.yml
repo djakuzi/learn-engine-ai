@@ -26,6 +26,9 @@ jobs:
         run: node tools/project/production-acceptance.mjs --out release-evidence
       - name: Verify reproducible acceptance evidence
         run: node tools/project/verify-acceptance-evidence.mjs release-evidence
+      - name: Release metadata gate
+        if: github.ref_name == 'release/beginner'
+        run: node tools/project/release-gate.mjs
       - name: Save acceptance evidence
         if: always()
         uses: actions/upload-artifact@v4

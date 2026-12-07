@@ -4,7 +4,7 @@ slug: /learning/01-beginner/transformations/sections/transform/
 
 # Transform и порядок преобразований
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Перемещение объекта](translation.md) · [Вращение и Euler angles](rotation.md) · [Масштаб](scale.md).
 

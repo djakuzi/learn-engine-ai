@@ -4,7 +4,7 @@
 
 [Карта обучения](docs/learning/index.md) · [Учебная программа](docs/project/curriculum/index.md) · [Roadmap](docs/project/workflow/roadmap.md) · [Архитектура сайта](docs/apps/documentation/index.md)
 
-Статус: **release candidate / final acceptance**. Реализованы 50 уроков Beginner, 26 лабораторий, 31 редактор JavaScript и итоговая игра Crystal Collector. Воспроизводимая production-приёмка и все три workflow подтверждены для `cc8bafc`; на `98259a6` авторское ревью всех 50 уроков завершено и 200/200 core tests прошли. На `a10a498` подтверждены все три CI workflow и 12 стадий воспроизводимой приёмки. Просмотрены 82 PNG; обнаружены проблемы контраста подписей и захвата длинных лабораторий, исправления требуют нового CI. Независимое образовательное ревью и окончательная визуальная приёмка открыты. Публикация не выполнена. [Отчёт релизной проверки](docs/project/workflow/sections/release-verification.md).
+Статус: **release candidate / final verification**. Beginner: 50 уроков, 26 лабораторий, 31 редактор JavaScript, Crystal Collector. На `d3292c6` все три workflow, 200 core tests, 12 стадий воспроизводимой production-приёмки и повторная визуальная проверка лабораторий успешны. Владелец разрешил разовое исключение из требования независимого образовательного ревью; оно не проводилось. Статусы материалов переведены в ready; CI и Release Gate для изменённого дерева должны пройти повторно. Публикация не выполнена. [Отчёт релизной проверки](docs/project/workflow/sections/release-verification.md).
 
 ## Проверки без сторонних зависимостей
 

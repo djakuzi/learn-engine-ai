@@ -4,7 +4,7 @@ slug: /learning/01-beginner/game-time/sections/delta-time/
 
 # Delta time и независимость от FPS
 
-> Preview — реализовано, полная приёмка платформы ещё не завершена.
+> Материал проверен авторским ревью и автоматическими тестами.
 
 **Предварительные знания:** [Game Loop](loop.md) · [Операции с векторами](../../game-mathematics/sections/vector-operations.md).
 
