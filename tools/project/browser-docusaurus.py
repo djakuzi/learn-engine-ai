@@ -1,5 +1,6 @@
 """Production-site smoke test. Requires a successful Docusaurus build and Chromium.
 This is intentionally separate from portable HTML tests; it must fail if WebGL is unavailable.
+Set LEARN_PUBLIC_URL to test the published HTTPS site instead of a local build.
 """
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -13,19 +14,30 @@ from production_game import exercise_round
 from playwright.sync_api import sync_playwright, expect
 root=Path(__file__).resolve().parents[2]
 build=root/'apps/documentation/build'
-assert (build/'index.html').is_file(), 'Run npm run build first'
+public_url=environ.get('LEARN_PUBLIC_URL')
+if public_url:
+    from urllib.parse import urlsplit
+    parsed=urlsplit(public_url)
+    assert parsed.scheme=='https' and parsed.hostname and not parsed.username and not parsed.password and not parsed.query and not parsed.fragment and public_url.endswith('/'), 'Expected HTTPS site URL with trailing slash'
+else:
+    assert (build/'index.html').is_file(), 'Run npm run build first'
 base=environ.get('DOCS_BASE_URL','/'+environ.get('GITHUB_REPOSITORY','djakuzi/learn-engine-ai').split('/')[-1]+'/')
 manifest=json.loads((root/'curriculum/manifest.json').read_text());labs=json.loads((root/'curriculum/laboratories.json').read_text())['laboratories']
 lessons=[l for l in manifest['lessons'] if l['level']==1 and l['status']!='planned']
 challenges={c['lesson']:c for c in json.loads((root/'curriculum/challenges.json').read_text())['challenges']}
 expected=json.loads(check_output(['node','--input-type=module','-e',"import {challenges,executeChallenge} from './tools/project/challenge-frame.mjs';console.log(JSON.stringify(Object.fromEntries(challenges.map(c=>[c.id,executeChallenge(c.solution,c.tests).map(r=>r.name)]))))"],cwd=root,text=True))
 with TemporaryDirectory() as tmp:
-    dest=Path(tmp)/base.strip('/')
-    if base=='/': directory=build
+    server=None
+    if public_url:
+        origin=public_url
+        print(f'Checking public origin: {origin}',flush=True)
     else:
-        dest.parent.mkdir(parents=True,exist_ok=True);dest.symlink_to(build,target_is_directory=True);directory=Path(tmp)
-    server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(directory)))
-    Thread(target=server.serve_forever,daemon=True).start(); origin=f'http://127.0.0.1:{server.server_port}{base}'
+        dest=Path(tmp)/base.strip('/')
+        if base=='/': directory=build
+        else:
+            dest.parent.mkdir(parents=True,exist_ok=True);dest.symlink_to(build,target_is_directory=True);directory=Path(tmp)
+        server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory=str(directory)))
+        Thread(target=server.serve_forever,daemon=True).start(); origin=f'http://127.0.0.1:{server.server_port}{base}'
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch(executable_path=environ.get('CHROMIUM_PATH') or None,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
@@ -47,6 +59,10 @@ with TemporaryDirectory() as tmp:
               for(const name of ['drawArrays','drawElements','drawArraysInstanced','drawElementsInstanced']){const fn=WebGL2RenderingContext.prototype[name];WebGL2RenderingContext.prototype[name]=function(...args){const r=window.__learnGL.find(r=>r.gl===this);if(r)r.draws++;return fn.apply(this,args);};}
             })()""")
             assert page.goto(origin).ok;page.locator('h1').wait_for()
+            if public_url:
+                assert page.url==origin, ('Unexpected public origin',page.url)
+                assert page.locator('h1').inner_text().strip().startswith('Понимай, как'), 'Unexpected homepage'
+                assert '50 / 50' in page.locator('main').inner_text(), 'Published Beginner must be ready'
             # The level map, six level pages and ten Beginner module pages must all resolve.
             overviews=['learning/']+[f"learning/0{level['id']}-{level['slug']}/" for level in manifest['levels']]+[f'learning/01-beginner/{module}/' for module in manifest['levels'][0]['modules']]
             for path in overviews:
@@ -119,4 +135,5 @@ with TemporaryDirectory() as tmp:
                         finally:review.close()
                 (visual/'README.txt').write_text('Visual review material, not approval. 14 representative routes in each of 4 theme/viewport combinations and 26 mounted lab regions at both widths (52 PNGs). Inspect actual PNGs and use the compiled preview for remaining interactions.\n',encoding='utf-8')
             browser.close()
-    finally:server.shutdown();server.server_close()
+    finally:
+        if server is not None:server.shutdown();server.server_close()

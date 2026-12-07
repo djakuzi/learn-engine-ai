@@ -4,7 +4,7 @@
 
 [Карта обучения](docs/learning/index.md) · [Учебная программа](docs/project/curriculum/index.md) · [Roadmap](docs/project/workflow/roadmap.md) · [Архитектура сайта](docs/apps/documentation/index.md)
 
-Статус: **release candidate / final verification**. Beginner: 50 уроков, 26 лабораторий, 31 редактор JavaScript, Crystal Collector. На `d3292c6` все три workflow, 200 core tests, 12 стадий воспроизводимой production-приёмки и повторная визуальная проверка лабораторий успешны. Владелец разрешил разовое исключение из требования независимого образовательного ревью; оно не проводилось. Статусы материалов переведены в ready; CI и Release Gate для изменённого дерева должны пройти повторно. Публикация не выполнена. [Отчёт релизной проверки](docs/project/workflow/sections/release-verification.md).
+Статус: **Beginner published / public verification**. [Сайт Learn Engine](https://djakuzi.github.io/learn-engine-ai/). 50 уроков, 26 лабораторий, 31 редактор JavaScript, Crystal Collector. На `9d4257a` прошли три CI workflow и Release Gate; PR #2 объединён с main (`7c8b7ed`). GitHub Pages подтвердил публикацию `b742d72`: 200 core tests, production build и браузерные проверки прошли. Независимое образовательное ревью не проводилось (разовое исключение владельца). Проверка публичного HTTPS origin ещё не подтверждена. [Отчёт релизной проверки](docs/project/workflow/sections/release-verification.md).
 
 ## Проверки без сторонних зависимостей
 
