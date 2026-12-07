@@ -14,7 +14,7 @@ export function visibleHeight(depth, fov) {
 export function project(point, { mode = 'perspective', fov = 60, aspect = 1, orthoHeight = 8, near = .1, far = 100 } = {}) {
   if (!(aspect > 0 && orthoHeight > 0 && near > 0 && far > near)) throw new RangeError('Invalid projection');
   if (!['perspective','orthographic'].includes(mode)) throw new RangeError('Invalid projection mode');
-  if (point.depth < near || point.depth > far) return null;
+  if (!Number.isFinite(point.depth) || point.depth < near || point.depth > far) return null;
   const height = mode === 'perspective' ? visibleHeight(point.depth, fov) : orthoHeight;
   return { x: 2 * point.x / (height * aspect), y: 2 * point.y / height, height };
 }
