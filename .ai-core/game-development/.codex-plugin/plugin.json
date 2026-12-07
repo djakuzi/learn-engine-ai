@@ -1,0 +1,9 @@
+{
+  "name": "learn-game-development",
+  "version": "0.1.0",
+  "description": "Learn Engine: game-development",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "learn-game-development"
+  }
+}

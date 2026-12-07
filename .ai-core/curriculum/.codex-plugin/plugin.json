@@ -1,0 +1,9 @@
+{
+  "name": "learn-curriculum",
+  "version": "0.1.0",
+  "description": "Learn Engine: curriculum",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "learn-curriculum"
+  }
+}

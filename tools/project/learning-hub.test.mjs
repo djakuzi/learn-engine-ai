@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {summarizeLearning,normalizeAssessment,assessmentSummary,filterPractice,practiceCatalog} from '../../apps/documentation/src/components/learning-hub.mjs';
+const read=p=>JSON.parse(readFileSync(new URL('../../'+p,import.meta.url),'utf8'));
+const {lessons,levels}=read('curriculum/manifest.json'), spec=read('curriculum/beginner-assessment.json');
+const items=practiceCatalog(lessons,read('curriculum/laboratories.json').laboratories,read('curriculum/challenges.json').challenges);
+test('assessment covers every module exactly once with valid related lessons',()=>{assert.equal(new Set(spec.criteria.map(c=>c.id)).size,10);assert.deepEqual(spec.criteria.map(c=>c.module),levels[0].modules);for(const c of spec.criteria){assert.ok(c.task&&c.evidence&&c.lessons.length);for(const id of c.lessons)assert.ok(lessons.some(l=>l.id===id&&l.module===c.module),id);}});
+test('progress counts known available lessons only; next respects prerequisites',()=>{const r=summarizeLearning(lessons,['unknown',lessons[0].id,lessons[0].id],levels[0].modules);assert.equal(r.done,1);assert.equal(r.total,50);assert.equal(r.next.id,lessons[1].id);assert.equal(r.modules.reduce((n,m)=>n+m.total,0),50);});
+test('fully marked course has no next lesson',()=>assert.equal(summarizeLearning(lessons,lessons.map(l=>l.id),levels[0].modules).next,null));
+test('assessment requires evidence, not just checkboxes',()=>{const r=Object.fromEntries(spec.criteria.map(c=>[c.id,{checked:true,note:'  '}]));assert.equal(assessmentSummary(spec,r).verified,0);for(const v of Object.values(r))v.note='Проверено самостоятельно';assert.equal(assessmentSummary(spec,r).complete,true);r[spec.criteria[0].id].checked=false;assert.equal(assessmentSummary(spec,r).verified,9);});
+test('assessment normalizes stale and malformed storage',()=>{assert.deepEqual(normalizeAssessment(spec,null),{});assert.deepEqual(normalizeAssessment(spec,{unknown:{checked:true,note:'x'},architecture:{checked:1,note:'x'.repeat(2500)}}),{architecture:{checked:false,note:'x'.repeat(2000)}});});
+test('catalog contains all labs and code tasks with lesson links',()=>{assert.equal(items.length,57);assert.equal(items.filter(i=>i.kind==='code').length,31);assert.ok(items.every(i=>i.modules.length&&i.lessonIds.length));assert.equal(filterPractice(items,'','all','lab').length,26);});
+test('catalog combines search, module and type',()=>{const matches=filterPractice(items,'fps','game-time','code');assert.ok(matches.length);assert.ok(matches.every(i=>i.kind==='code'&&i.modules.includes('game-time')));assert.deepEqual(filterPractice(items,'zzzzzz'),[]);});

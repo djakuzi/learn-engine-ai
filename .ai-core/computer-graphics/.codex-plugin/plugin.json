@@ -1,0 +1,9 @@
+{
+  "name": "learn-computer-graphics",
+  "version": "0.1.0",
+  "description": "Learn Engine: computer-graphics",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "learn-computer-graphics"
+  }
+}

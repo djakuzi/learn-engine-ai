@@ -1,0 +1,18 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {createInputState,localPointer,aimCamera,cameraForward} from './input.mjs';
+import {movementIntent,movementVelocity,integratePosition,simulateMovement} from './movement.mjs';
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
+test('repeat does not enqueue a second press',()=>{const s=createInputState();s.down('KeyW');assert.deepEqual(s.consume().pressed,['KeyW']);s.down('KeyW');assert.deepEqual(s.consume().pressed,[]);assert.deepEqual(s.snapshot().held,['KeyW']);});
+test('tap between samples records both edges',()=>{const s=createInputState();s.down('KeyW');s.up('KeyW');assert.deepEqual(s.consume(),{held:[],pressed:['KeyW'],released:['KeyW'],pointer:null,delta:{x:0,y:0}});assert.deepEqual(s.consume().released,[]);});
+test('several keys and unmatched release',()=>{const s=createInputState();s.down('KeyW');s.down('KeyD');s.up('KeyA');assert.deepEqual(s.snapshot().held,['KeyW','KeyD']);assert.deepEqual(s.snapshot().released,[]);});
+test('focus loss cancels held keys, transitions and pointer',()=>{const s=createInputState();s.down('KeyW');s.move(2,3);s.move(4,5);s.clear();assert.deepEqual(s.consume(),{held:[],pressed:[],released:[],pointer:null,delta:{x:0,y:0}});});
+test('pointer sums deltas and consumption retains position',()=>{const s=createInputState();s.move(10,20);s.move(12,18);s.move(15,21);assert.deepEqual(s.consume().delta,{x:5,y:1});assert.deepEqual(s.snapshot().pointer,{x:15,y:21});assert.deepEqual(s.consume().delta,{x:0,y:0});s.endPointer();s.move(100,50);assert.deepEqual(s.consume().delta,{x:0,y:0});});
+test('local pointer coordinates are CSS pixels',()=>assert.deepEqual(localPointer(130,90,{left:100,top:40}),{x:30,y:50}));
+test('camera sensitivity, wrap and pitch clamp',()=>{assert.deepEqual(aimCamera({yaw:170,pitch:80},{x:80,y:-80}),{yaw:-170,pitch:85});assert.deepEqual(aimCamera({yaw:0,pitch:-80},{x:0,y:80}),{yaw:0,pitch:-85});});
+test('camera forward convention and unit length',()=>{const a=cameraForward({yaw:0,pitch:0});near(a.x,0);near(a.z,-1);const b=cameraForward({yaw:90,pitch:0});near(b.x,1);near(b.z,0);const c=cameraForward({yaw:40,pitch:60});near(Math.hypot(c.x,c.y,c.z),1);assert.ok(c.y>0);});
+test('opposites cancel and aliases do not double speed',()=>{assert.deepEqual(movementIntent(['KeyW','ArrowUp','KeyD']),{x:1,z:-1});assert.deepEqual(movementIntent(['KeyA','KeyD','KeyW','KeyS']),{x:0,z:0});});
+test('diagonal capped to requested speed, zero safe, analog not boosted',()=>{const a=movementVelocity({x:1,z:-1},3,false),b=movementVelocity({x:1,z:-1},3,true);near(Math.hypot(a.x,a.z),3*Math.SQRT2);near(Math.hypot(b.x,b.z),3);assert.deepEqual(movementVelocity({x:0,z:0},3),{x:0,z:0});assert.deepEqual(movementVelocity({x:.5,z:0},4),{x:2,z:0});});
+test('integration and zero time',()=>{assert.deepEqual(integratePosition({x:2,z:4},{x:3,z:-2},.5),{x:3.5,z:3});assert.deepEqual(integratePosition({x:2,z:4},{x:3,z:-2},0),{x:2,z:4});});
+test('same distance at 30, 60 and 144 FPS, fractional frame supported',()=>{for(const fps of [30,60,144]){const p=simulateMovement({x:1,z:-1},3,2,fps);near(Math.hypot(p.x,p.z),6);near(simulateMovement({x:1,z:0},3,.125,fps).x,.375);}});
+test('reject invalid model parameters',()=>{assert.throws(()=>movementVelocity({x:1,z:0},-1));assert.throws(()=>integratePosition({x:0,z:0},{x:1,z:1},-1));assert.throws(()=>simulateMovement({x:1,z:0},3,2,0));assert.throws(()=>aimCamera({yaw:0,pitch:0},{x:Infinity,y:0}));});

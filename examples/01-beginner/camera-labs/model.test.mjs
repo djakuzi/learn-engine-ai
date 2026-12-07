@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {cameraSpace,visibleHeight,project,bufferSize} from './camera.mjs';
+import {diffuseFactor} from './lighting.mjs';
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
+test('camera direction maps its target to center',()=>{const p=cameraSpace({x:0,y:0,z:0},{x:3,y:0,z:4},{x:0,z:0});close(p.x,0);close(p.depth,5);});
+test('camera right orientation and depth',()=>{assert.deepEqual(cameraSpace({x:2,y:1,z:0},{x:0,y:0,z:5},{x:0,z:0}),{x:2,y:1,depth:5});});
+test('camera cannot target itself in horizontal model',()=>assert.throws(()=>cameraSpace({x:1,y:0,z:0},{x:0,y:0,z:0},{x:0,z:0})));
+test('perspective height grows linearly with depth',()=>{close(visibleHeight(5,90),10);close(visibleHeight(10,90),20);});
+test('orthographic size is independent of depth',()=>{const opt={mode:'orthographic',orthoHeight:8};assert.deepEqual(project({x:1,y:2,depth:2},opt),project({x:1,y:2,depth:10},opt));});
+test('perspective half width and half height map to +1',()=>{const p=project({x:10,y:5,depth:5},{fov:90,aspect:2});close(p.x,1);close(p.y,1);});
+test('near/far boundaries and behind-camera depth',()=>{const opt={near:2,far:10};for(const d of [1,11,0,-1])assert.equal(project({x:0,y:0,depth:d},opt),null);for(const d of [2,10])assert.ok(project({x:0,y:0,depth:d},opt));});
+test('invalid projection settings rejected',()=>{assert.throws(()=>visibleHeight(5,180));assert.throws(()=>project({x:0,y:0,depth:1},{near:2,far:1}));assert.throws(()=>project({x:0,y:0,depth:1},{aspect:0}));});
+test('pixel ratio scales area quadratically',()=>{assert.deepEqual(bufferSize(600,400,2),{width:1200,height:800,pixels:960000});assert.deepEqual(bufferSize(3,5,1.5),{width:4,height:7,pixels:28});assert.throws(()=>bufferSize(0,100,1));});
+test('lighting factor changes with angle and clamps',()=>{close(diffuseFactor(0,0,.8,.2),1);close(diffuseFactor(0,60,.8,.2),.6);close(diffuseFactor(0,90,.8,.2),.2);close(diffuseFactor(0,180,.8,.2),.2);});
+test('unlit factor independent of light',()=>{assert.equal(diffuseFactor(0,180,0,0,'unlit'),1);assert.throws(()=>diffuseFactor(0,0,-1,0));});

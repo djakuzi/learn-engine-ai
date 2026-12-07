@@ -1,0 +1,17 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createComparison} from './fps.mjs';
+import {createFrameModel,createLoop} from './loop.mjs';
+const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<1e-9,`${actual} != ${expected}`);
+function finish(model){while(!model.snapshot().done)model.step();return model.snapshot();}
+for(const fps of [30,60,144])test(`constant velocity at ${fps} FPS`,()=>{const m=createComparison({fps,speed:3,duration:2});const s=finish(m);assert.equal(s.frame,fps*2);near(s.perSecond,6);near(s.perFrame,6*fps/60);assert.deepEqual(m.step(),s);});
+test('comparison validation and isolated instances',()=>{assert.throws(()=>createComparison({fps:0}),RangeError);assert.throws(()=>createComparison({duration:2.5}),RangeError);assert.throws(()=>createComparison({speed:NaN}),RangeError);const a=createComparison(),b=createComparison();a.step();assert.equal(b.snapshot().frame,0);});
+test('update changes state, render copies it, ordering enforced',()=>{const m=createFrameModel(3);assert.throws(()=>m.render(),/Update first/);m.update(.02);near(m.snapshot().position,.06);assert.equal(m.snapshot().displayed,0);assert.throws(()=>m.update(.02),/Render previous/);m.render();near(m.snapshot().displayed,.06);assert.equal(m.snapshot().pending,false);});
+test('large interval clamps and discards time explicitly',()=>{const m=createFrameModel(3);const capped=m.frame(1);near(capped.position,.3);near(capped.time,.1);assert.equal(capped.raw,1);const raw=m.frame(1,Number.MAX_VALUE);near(raw.position,3.3);near(raw.time,1.1);assert.throws(()=>m.frame(-1),RangeError);});
+function fake(){let id=-1;const jobs=new Map();return {request(fn){jobs.set(++id,fn);return id;},cancel(id){jobs.delete(id);},size:()=>jobs.size,peek:()=>jobs.values().next().value,tick(t){const current=[...jobs];jobs.clear();for(const [,fn] of current)fn(t);}};}
+test('single RAF owner, including a zero request ID',()=>{const f=fake(),c=createLoop({...f,onFrame:()=>{}});assert.equal(c.start(),true);assert.equal(c.start(),false);assert.equal(f.size(),1);c.pause();assert.equal(f.size(),0);assert.equal(c.hasPending(),false);});
+test('first frame and first frame after resume have zero delta',()=>{const f=fake(),frames=[],c=createLoop({...f,onFrame:(...args)=>frames.push(args)});c.start();f.tick(1000);f.tick(1016);c.pause();c.start();f.tick(9000);assert.deepEqual(frames,[[0,0],[.016,.016],[0,0]]);c.dispose();assert.equal(f.size(),0);});
+test('real loop caps raw time and keeps a single request',()=>{const f=fake(),frames=[],c=createLoop({...f,onFrame:(...args)=>frames.push(args)});c.start();f.tick(10);f.tick(2010);assert.deepEqual(frames,[[0,0],[.1,2]]);assert.equal(f.size(),1);c.pause();});
+test('stale callback cannot resurrect a stopped generation',()=>{const f=fake();let count=0;const c=createLoop({...f,onFrame:()=>count++});c.start();const stale=f.peek();c.pause();c.start();stale(100);assert.equal(count,0);assert.equal(f.size(),1);f.tick(200);assert.equal(count,1);c.dispose();});
+test('pause inside callback prevents rescheduling',()=>{const f=fake();const c=createLoop({...f,onFrame:()=>c.pause()});c.start();f.tick(100);assert.equal(f.size(),0);assert.equal(c.isRunning(),false);});
+test('callback error stops owner and does not leave requests',()=>{const f=fake();const c=createLoop({...f,onFrame:()=>{throw Error('test');}});c.start();assert.throws(()=>f.tick(100),/test/);assert.equal(f.size(),0);assert.equal(c.isRunning(),false);});

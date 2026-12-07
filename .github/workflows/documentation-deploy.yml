@@ -1,0 +1,45 @@
+name: Documentation / Deploy approved release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: learn-engine-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/project/release-gate.mjs
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm run verify
+      - run: node tools/project/verify-built-routes.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/project/browser-capabilities.py
+      - run: python tools/project/browser-docusaurus.py
+      - run: python tools/project/browser-built-examples.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/documentation/build
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,24 @@
+{
+  "name": "learn-engine-documentation",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node ../../tools/project/prepare-site.mjs && docusaurus start",
+    "build": "node ../../tools/project/prepare-site.mjs && docusaurus build",
+    "preview": "docusaurus serve"
+  },
+  "dependencies": {
+    "@docusaurus/core": "3.10.2",
+    "@docusaurus/preset-classic": "3.10.2",
+    "@docusaurus/theme-mermaid": "3.10.2",
+    "@easyops-cn/docusaurus-search-local": "0.55.3",
+    "@mdx-js/react": "3.1.1",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "remark-math": "6.0.0",
+    "rehype-katex": "7.0.1",
+    "katex": "0.16.22",
+    "prism-react-renderer": "2.3.3"
+  }
+}
