@@ -36,3 +36,9 @@
 
 /* Long technical identifiers must not widen a narrow lesson viewport. */
 .markdown h1,.markdown h2,.markdown h3,.markdown p,.markdown li,.course-card h2,.lab-choice strong { overflow-wrap:anywhere; }
+
+/* Keep display equations within the lesson column. Long equations scroll locally. */
+.markdown, .markdown .katex-display { min-width:0; max-width:100%; }
+.markdown .katex-display { overflow-x:auto; overflow-y:hidden; padding:.25rem 0; }
+.markdown .katex-display > .katex { display:inline-block; min-width:100%; text-align:center; }
+.markdown .katex-display > .katex > .katex-html { display:inline-block; }

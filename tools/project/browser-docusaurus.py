@@ -30,6 +30,12 @@ with TemporaryDirectory() as tmp:
         with sync_playwright() as p:
             browser=p.chromium.launch(executable_path=environ.get('CHROMIUM_PATH') or None,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
             page=browser.new_page(viewport={'width':1360,'height':900});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+            def assert_viewport(label):
+                try:
+                    page.wait_for_function('document.documentElement.scrollWidth <= innerWidth',timeout=3000)
+                except Exception as error:
+                    metrics=page.evaluate("""()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('article *,main *,footer *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1}).slice(0,30).map(el=>({tag:el.tagName,cls:String(el.className),width:el.getBoundingClientRect().width,right:el.getBoundingClientRect().right}))})""")
+                    raise AssertionError((label,metrics)) from error
             # Count actual GL draw commands per canvas, not just the presence of a canvas.
             page.add_init_script("""(() => {window.__learnGL=[];const get=HTMLCanvasElement.prototype.getContext;
               HTMLCanvasElement.prototype.getContext=function(kind,...args){const gl=get.call(this,kind,...args);if(gl&&kind==='webgl2'&&!window.__learnGL.some(r=>r.gl===gl))window.__learnGL.push({canvas:this,gl,draws:0});return gl;};
@@ -42,12 +48,12 @@ with TemporaryDirectory() as tmp:
                 assert page.goto(origin+'docs/'+path).ok,path
                 page.locator('article h1').wait_for()
                 assert page.locator('article').inner_text().strip(),path
-                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),path
+                assert_viewport(path)
             for lesson in lessons:
                 url=origin+'docs/'+lesson['document'].removeprefix('docs/').removesuffix('.md')+'/'
                 assert page.goto(url).ok,lesson['id'];page.locator('article h1').wait_for();assert page.locator('article').inner_text(),lesson['id']
-                assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),lesson['id']
-                page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),lesson['id'];page.set_viewport_size({'width':1360,'height':900})
+                assert_viewport(lesson['id'])
+                page.set_viewport_size({'width':390,'height':844});assert_viewport(lesson['id']);page.set_viewport_size({'width':1360,'height':900})
                 source=(root/lesson['document']).read_text();
                 if '```math\n' in source:assert page.locator('article .katex-display .katex').count()>0,lesson['id']
                 if lesson['id'] in challenges:
@@ -67,7 +73,7 @@ with TemporaryDirectory() as tmp:
                     page.wait_for_function('n=>window.__learnGL.some(r=>r.canvas.isConnected&&r.draws>n)',arg=before)
                     if lab['id']=='crystal-collector':
                         exercise_round(page,section.locator('.crystal-game'));assert canvas.evaluate('(c)=>window.__learnGL.some(r=>r.canvas===c&&r.draws>0&&!r.gl.isContextLost()&&r.gl.getError()===r.gl.NO_ERROR)')
-                    page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'),lab['id'];page.set_viewport_size({'width':1360,'height':900})
+                    page.set_viewport_size({'width':390,'height':844});assert_viewport(lab['id']);page.set_viewport_size({'width':1360,'height':900})
                 section.get_by_role('button',name='Закрыть лабораторию',exact=True).click();assert not section.locator('canvas').count(),lab['id']
                 if lab['id'] in ('first-scene','crystal-collector'):
                     page.wait_for_function('window.__learnGL.every(r=>!r.canvas.isConnected&&r.gl.isContextLost())')
@@ -78,7 +84,7 @@ with TemporaryDirectory() as tmp:
             spec=next(c for c in challenges.values() if c['id']=='round-model');lesson=next(l for l in lessons if l['id']==spec['lesson']);assert page.goto(origin+'docs/'+lesson['document'].removeprefix('docs/').removesuffix('.md')+'/').ok
             page.get_by_role('button',name='Открыть редактор и тесты',exact=True).click();frame=page.frame_locator(f'iframe[title="Практическое задание: {spec["id"]}"]');draft=spec['solution']+'\n// persistence round-trip';frame.locator('#code').fill(draft);frame.locator('#draftStatus').filter(has_text='Изменения сохранены').wait_for();page.reload();page.get_by_role('button',name='Открыть редактор и тесты',exact=True).click();frame.locator('#draftStatus').filter(has_text='черновик восстановлен').wait_for();expect(frame.locator('#code')).to_have_value(draft);frame.locator('#reset').click();frame.locator('#draftStatus').filter(has_text='Изменения сохранены').wait_for();page.get_by_role('button',name='Закрыть редактор',exact=True).click()
             assert page.goto(origin+'assessment/').ok;page.locator('#note-architecture').wait_for();page.locator('#note-architecture').fill('Проверено в тесте');page.locator('.assessment-check input').first.check();page.get_by_role('status').filter(has_text='1 / 10').wait_for();page.reload();expect(page.locator('#note-architecture')).to_have_value('Проверено в тесте');expect(page.locator('.assessment-check input').first).to_be_checked()
-            page.set_viewport_size({'width':390,'height':844});assert page.evaluate('document.documentElement.scrollWidth <= innerWidth');assert not errors,errors
+            page.set_viewport_size({'width':390,'height':844});assert_viewport('assessment');assert not errors,errors
             print(f'PASS: production build, {len(lessons)} lessons, {len(labs)} lab mounts, two WebGL scenes with real draw calls and context cleanup, {len(challenges)} editable challenges / {sum(map(len,expected.values()))} exact assertions, full game round, real storage reload, mobile width')
             browser.close()
     finally:server.shutdown();server.server_close()
