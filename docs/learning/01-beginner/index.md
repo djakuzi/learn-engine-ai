@@ -11,8 +11,8 @@ slug: /learning/01-beginner
 ### Module 01 — Introduction to Game Development
 
 - [Игра как система](01-introduction/sections/game-as-system.mdx). Отделить игровое состояние, команды, правила и отображение.
-- [Web Development и Game Development](01-introduction/sections/web-vs-game.md). Сравнить событийную модель веб-интерфейса с постоянно развивающимся игровым миром.
-- [Движок, библиотека и подсистемы](01-introduction/sections/engine-and-subsystems.md). Определить границы движка, графической библиотеки и игровых правил.
+- [Web Development и Game Development](01-introduction/sections/web-vs-game.mdx). Сравнить событийную модель веб-интерфейса с постоянно развивающимся игровым миром.
+- [Движок, библиотека и подсистемы](01-introduction/sections/engine-and-subsystems.mdx). Определить границы движка, графической библиотеки и игровых правил.
 
 ### Module 02 — First 3D Scene
 

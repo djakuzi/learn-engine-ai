@@ -3,14 +3,17 @@ export function validateCurriculum(manifest, hasFile = () => true) {
   const levels = manifest.levels;
   const lessons = manifest.lessons;
   if (levels.length !== 6 || levels.some((l, i) => l.number !== i + 1)) errors.push('Expected levels 1–6');
-  if (manifest.modules.length !== 10 || manifest.modules.some((m, i) => m.number !== i + 1)) errors.push('Expected Level 01 modules 1–10');
+  const beginnerModules = manifest.modules.filter(m => m.level === 1);
+  if (beginnerModules.length !== 10 || beginnerModules.some((m, i) => m.number !== i + 1)) errors.push('Expected Level 01 modules 1–10');
+  const moduleKeys = manifest.modules.map(m => m.level + ':' + m.number);
+  if (new Set(moduleKeys).size !== moduleKeys.length || manifest.modules.some(m => !levels.some(l => l.number === m.level))) errors.push('Invalid module definitions');
   const ids = new Map(), slugs = new Set(), paths = new Set();
   for (const [i, l] of lessons.entries()) {
     if (!l.id || ids.has(l.id)) errors.push('Duplicate or empty ID: ' + l.id);
     ids.set(l.id, { lesson: l, i });
     if (!l.slug || slugs.has(l.slug)) errors.push('Duplicate or empty slug: ' + l.slug);
     slugs.add(l.slug);
-    if (!levels.some(x => x.number === l.level) || !manifest.modules.some(x => x.number === l.module) || l.level !== 1) errors.push('Invalid first-stage level/module: ' + l.id);
+    if (!levels.some(x => x.number === l.level) || !manifest.modules.some(x => x.number === l.module && x.level === l.level)) errors.push('Invalid first-stage level/module: ' + l.id);
     if (!l.title || !l.objective || !l.competencies.length || !l.criteria.length) errors.push('Missing metadata: ' + l.id);
     if (l.status === 'available') {
       if (!l.path || !l.path.startsWith('docs/learning/') || !hasFile(l.path)) errors.push('Missing lesson file: ' + l.id);

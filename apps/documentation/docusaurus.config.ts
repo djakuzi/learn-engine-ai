@@ -17,7 +17,7 @@ const config: Config = {
   presets: [['classic', {
     docs: { path: '../../docs', routeBasePath: 'docs', sidebarPath: './sidebars.cjs',
       exclude: ['**/AGENTS.md'],
-      editUrl: 'https://github.com/' + repository + '/edit/main/apps/documentation/',
+      editUrl: ({ docPath }) => 'https://github.com/' + repository + '/edit/main/docs/' + docPath,
     },
     blog: false,
     theme: { customCss: './src/css/custom.css' },

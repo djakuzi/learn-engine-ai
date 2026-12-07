@@ -1,7 +1,7 @@
 const manifest = require('../../curriculum/manifest.json');
-const modules = manifest.modules.map(module => {
+const modules = manifest.modules.filter(module => module.level === 1).map(module => {
   const items = manifest.lessons
-    .filter(lesson => lesson.module === module.number && lesson.status === 'available')
+    .filter(lesson => lesson.level === module.level && lesson.module === module.number && lesson.status === 'available')
     .map(lesson => lesson.path.replace(/^docs\//, '').replace(/\.mdx?$/, ''));
   if (!items.length) return null;
   const moduleIndex = items[0].split('/sections/')[0] + '/index';

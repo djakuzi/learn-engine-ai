@@ -58,42 +58,52 @@
   ],
   "modules": [
     {
+      "level": 1,
       "number": 1,
       "title": "Introduction to Game Development"
     },
     {
+      "level": 1,
       "number": 2,
       "title": "First 3D Scene"
     },
     {
+      "level": 1,
       "number": 3,
       "title": "3D Space"
     },
     {
+      "level": 1,
       "number": 4,
       "title": "Game Mathematics"
     },
     {
+      "level": 1,
       "number": 5,
       "title": "Transformations"
     },
     {
+      "level": 1,
       "number": 6,
       "title": "Game Objects"
     },
     {
+      "level": 1,
       "number": 7,
       "title": "Camera and Rendering"
     },
     {
+      "level": 1,
       "number": 8,
       "title": "Game Time and Game Loop"
     },
     {
+      "level": 1,
       "number": 9,
       "title": "Movement and Input"
     },
     {
+      "level": 1,
       "number": 10,
       "title": "First Game"
     }
@@ -149,7 +159,7 @@
         "frames-and-time"
       ],
       "status": "available",
-      "path": "docs/learning/01-beginner/01-introduction/sections/web-vs-game.md",
+      "path": "docs/learning/01-beginner/01-introduction/sections/web-vs-game.mdx",
       "slug": "/learning/01-beginner/web-vs-game"
     },
     {
@@ -175,7 +185,7 @@
         "first-scene"
       ],
       "status": "available",
-      "path": "docs/learning/01-beginner/01-introduction/sections/engine-and-subsystems.md",
+      "path": "docs/learning/01-beginner/01-introduction/sections/engine-and-subsystems.mdx",
       "slug": "/learning/01-beginner/engine-and-subsystems"
     },
     {
