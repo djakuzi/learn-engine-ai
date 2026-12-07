@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "laboratories": [
+    {
+      "id": "game-state",
+      "status": "ready",
+      "question": "Почему состояние игры не должно зависеть от mesh?",
+      "controls": [
+        "state value",
+        "visibility",
+        "render toggle"
+      ],
+      "observables": [
+        "state snapshot",
+        "rendered representation"
+      ],
+      "challenge": "Изменить состояние при выключенном отображении и затем восстановить визуализацию.",
+      "lessonIds": [
+        "L01-game-model",
+        "L01-object-state"
+      ]
+    },
+    {
+      "id": "first-scene",
+      "status": "ready",
+      "question": "Какие элементы нужны, чтобы увидеть объект?",
+      "controls": [
+        "object count",
+        "color",
+        "camera position"
+      ],
+      "observables": [
+        "scene tree",
+        "visible objects"
+      ],
+      "challenge": "Добавить объект и увидеть разницу между сценой и кадром.",
+      "lessonIds": [
+        "L01-scene-bootstrap"
+      ]
+    },
+    {
+      "id": "scene-lifecycle",
+      "status": "ready",
+      "question": "Что остаётся после удаления объекта или сцены?",
+      "controls": [
+        "mount",
+        "unmount",
+        "resize",
+        "shared resource toggle"
+      ],
+      "observables": [
+        "live objects",
+        "owned resources",
+        "active listeners"
+      ],
+      "challenge": "Повторить mount/unmount и проверить, что счётчики принадлежащих сцене ресурсов возвращаются к исходным.",
+      "lessonIds": [
+        "L01-scene-lifecycle",
+        "L01-object-lifecycle"
+      ]
+    },
+    {
+      "id": "xyz-playground",
+      "status": "ready",
+      "question": "Как координаты определяют положение в 3D?",
+      "controls": [
+        "x",
+        "y",
+        "z",
+        "orbit view"
+      ],
+      "observables": [
+        "position",
+        "axis guides"
+      ],
+      "challenge": "Разместить объект в заданной точке и проверить её проекции.",
+      "lessonIds": [
+        "L01-axes",
+        "L01-position"
+      ]
+    },
+    {
+      "id": "coordinate-systems",
+      "status": "ready",
+      "question": "Чем различается ориентация базиса?",
+      "controls": [
+        "handedness",
+        "axis selection",
+        "rotation angle"
+      ],
+      "observables": [
+        "basis orientation",
+        "rotation direction"
+      ],
+      "challenge": "Сравнить ориентации при одинаковых названиях осей без смешивания соглашений о вращении.",
+      "lessonIds": [
+        "L01-handedness"
+      ]
+    },
+    {
+      "id": "vector-editor",
+      "status": "ready",
+      "question": "Как компоненты и длина связаны с геометрией?",
+      "controls": [
+        "x",
+        "y",
+        "z",
+        "orbit view"
+      ],
+      "observables": [
+        "components",
+        "length",
+        "projection lines"
+      ],
+      "challenge": "Воспроизвести вектор заданной длины и объяснить геометрический смысл компонент.",
+      "lessonIds": [
+        "L01-vectors",
+        "L01-vector-length"
+      ]
+    },
+    {
+      "id": "vector-operations",
+      "status": "ready",
+      "question": "Что происходит при сложении и вычитании?",
+      "controls": [
+        "vector A",
+        "vector B",
+        "operation",
+        "scalar"
+      ],
+      "observables": [
+        "result components",
+        "result arrow"
+      ],
+      "challenge": "Предсказать результат двух смещений до отображения стрелки.",
+      "lessonIds": [
+        "L01-vector-operations"
+      ]
+    },
+    {
+      "id": "normalization",
+      "status": "ready",
+      "question": "Почему нормализация исправляет различие скоростей по направлению?",
+      "controls": [
+        "x",
+        "y",
+        "z",
+        "normalize toggle"
+      ],
+      "observables": [
+        "original length",
+        "result length",
+        "zero-vector status"
+      ],
+      "challenge": "Получить единичный вектор и обработать нулевой вход без NaN.",
+      "lessonIds": [
+        "L01-normalization"
+      ]
+    },
+    {
+      "id": "distance",
+      "status": "ready",
+      "question": "Почему расстояние не равно разности координат по одной оси?",
+      "controls": [
+        "point A",
+        "point B",
+        "pickup radius"
+      ],
+      "observables": [
+        "distance",
+        "delta vector",
+        "inside radius"
+      ],
+      "challenge": "Определить границу сбора по евклидову расстоянию.",
+      "lessonIds": [
+        "L01-distance"
+      ]
+    },
+    {
+      "id": "trigonometry",
+      "status": "ready",
+      "question": "Как угол превращается в направление?",
+      "controls": [
+        "angle",
+        "degree/radian toggle"
+      ],
+      "observables": [
+        "sin",
+        "cos",
+        "tan",
+        "direction"
+      ],
+      "challenge": "Воспроизвести направления четырёх четвертей и объяснить недопустимые значения tan.",
+      "lessonIds": [
+        "L01-angles",
+        "L01-trigonometry"
+      ]
+    },
+    {
+      "id": "interpolation",
+      "status": "ready",
+      "question": "Как найти положение между двумя точками?",
+      "controls": [
+        "point A",
+        "point B",
+        "t",
+        "clamp toggle"
+      ],
+      "observables": [
+        "interpolated coordinates",
+        "segment position"
+      ],
+      "challenge": "Предсказать t=0,0.5,1 и экстраполяцию.",
+      "lessonIds": [
+        "L01-interpolation"
+      ]
+    },
+    {
+      "id": "transform-editor",
+      "status": "ready",
+      "question": "Почему порядок преобразований имеет значение?",
+      "controls": [
+        "translation",
+        "rotation",
+        "scale",
+        "operation order"
+      ],
+      "observables": [
+        "local axes",
+        "transformed geometry"
+      ],
+      "challenge": "Сравнить два порядка на одинаковом исходном объекте.",
+      "lessonIds": [
+        "L01-translation",
+        "L01-rotation",
+        "L01-scale",
+        "L01-transform"
+      ]
+    },
+    {
+      "id": "scene-graph",
+      "status": "ready",
+      "question": "Как родитель влияет на потомков?",
+      "controls": [
+        "parent transform",
+        "child transform",
+        "reparent"
+      ],
+      "observables": [
+        "hierarchy",
+        "world position"
+      ],
+      "challenge": "Предсказать движение потомка после вращения родителя.",
+      "lessonIds": [
+        "L01-scene-graph"
+      ]
+    },
+    {
+      "id": "local-world",
+      "status": "ready",
+      "question": "Почему локальная позиция отличается от мировой?",
+      "controls": [
+        "parent transform",
+        "local position",
+        "space toggle"
+      ],
+      "observables": [
+        "local coordinates",
+        "world coordinates"
+      ],
+      "challenge": "Проверить мировую позицию при заданном повороте родителя.",
+      "lessonIds": [
+        "L01-local-world"
+      ]
+    },
+    {
+      "id": "geometry-inspector",
+      "status": "ready",
+      "question": "Как вершины и грани формируют форму?",
+      "controls": [
+        "primitive type",
+        "segments",
+        "wireframe"
+      ],
+      "observables": [
+        "vertex count",
+        "triangle count"
+      ],
+      "challenge": "Сравнить детализацию примитивов и объяснить рост геометрии.",
+      "lessonIds": [
+        "L01-geometry"
+      ]
+    },
+    {
+      "id": "material-editor",
+      "status": "ready",
+      "question": "Почему одинаковая геометрия может выглядеть по-разному?",
+      "controls": [
+        "color", "opacity", "wireframe"
+      ],
+      "observables": [
+        "material settings",
+        "rendered object"
+      ],
+      "challenge": "Сравнить материалы без изменения геометрии.",
+      "lessonIds": [
+        "L01-material"
+      ]
+    },
+    {
+      "id": "camera-playground",
+      "status": "ready",
+      "question": "Как камера изменяет изображение и управление обзором?",
+      "controls": [
+        "projection",
+        "camera position",
+        "target",
+        "view input",
+        "pixel ratio",
+        "aspect ratio"
+      ],
+      "observables": [
+        "frustum",
+        "projected object size"
+      ],
+      "challenge": "Выбрать проекцию и удержать цель в кадре при перемещении камеры.",
+      "lessonIds": [
+        "L01-projection",
+        "L01-camera-direction",
+        "L01-viewport"
+      ]
+    },
+    {
+      "id": "fov-playground",
+      "status": "ready",
+      "question": "Почему изменение FOV не равно перемещению камеры?",
+      "controls": [
+        "FOV",
+        "aspect ratio",
+        "camera distance"
+      ],
+      "observables": [
+        "frustum",
+        "screen size"
+      ],
+      "challenge": "Сравнить два кадра с одинаковым видимым размером объекта и различной перспективой.",
+      "lessonIds": [
+        "L01-fov"
+      ]
+    },
+    {
+      "id": "clipping-planes",
+      "status": "ready",
+      "question": "Почему объект исчезает при изменении near/far?",
+      "controls": [
+        "near",
+        "far",
+        "object distance"
+      ],
+      "observables": [
+        "visible/clipped state",
+        "frustum"
+      ],
+      "challenge": "Предсказать видимость объектов и соблюдать near < far.",
+      "lessonIds": [
+        "L01-clipping"
+      ]
+    },
+    {
+      "id": "light-playground",
+      "status": "ready",
+      "question": "Как освещение зависит от материала и направления света?",
+      "controls": [
+        "light direction",
+        "intensity",
+        "material type"
+      ],
+      "observables": [
+        "lit/unlit comparison",
+        "light vector"
+      ],
+      "challenge": "Сравнить реакцию освещаемого и неосвещаемого материала.",
+      "lessonIds": [
+        "L01-lighting"
+      ]
+    },
+    {
+      "id": "game-loop",
+      "status": "ready",
+      "question": "Что происходит при update и render и при остановке цикла?",
+      "controls": [
+        "play",
+        "pause",
+        "step",
+        "reset",
+        "separate update/render",
+        "inject interval",
+        "clamp policy"
+      ],
+      "observables": [
+        "frame index",
+        "update count",
+        "render count",
+        "time",
+        "raw and accepted delta time",
+        "game state and rendered state"
+      ],
+      "challenge": "Выполнить update отдельно от render, синхронизировать изображение и ограничить искусственный интервал от 1000 до 100 мс.",
+      "lessonIds": [
+        "L01-loop",
+        "L01-pause-resume"
+      ]
+    },
+    {
+      "id": "fps-comparison",
+      "status": "ready",
+      "question": "Почему шаг на кадр не сохраняет скорость?",
+      "controls": [
+        "simulated FPS",
+        "speed",
+        "duration",
+        "play/step"
+      ],
+      "observables": [
+        "distance for both implementations",
+        "delta time"
+      ],
+      "challenge": "При 30/60/144 FPS добиться одинакового перемещения в варианте с delta time.",
+      "lessonIds": [
+        "L01-frame-time",
+        "L01-delta-time"
+      ]
+    },
+    {
+      "id": "input-inspector",
+      "status": "ready",
+      "question": "Чем удержание отличается от события нажатия?",
+      "controls": [
+        "keyboard",
+        "pointer",
+        "focus simulation",
+        "sample input frame",
+        "yaw/pitch drag",
+        "virtual keys"
+      ],
+      "observables": [
+        "pressed/held/released",
+        "pointer delta",
+        "yaw/pitch",
+        "forward vector"
+      ],
+      "challenge": "Проверить удержание и очистку состояния после потери фокуса.",
+      "lessonIds": [
+        "L01-keyboard",
+        "L01-mouse",
+        "L01-camera-control"
+      ]
+    },
+    {
+      "id": "movement",
+      "status": "ready",
+      "question": "Как скорость и направление определяют перемещение?",
+      "controls": [
+        "direction",
+        "speed",
+        "time",
+        "keyboard",
+        "simulated 30/60/144 FPS trial",
+        "play/pause/step",
+        "virtual keys"
+      ],
+      "observables": [
+        "position",
+        "velocity",
+        "displacement",
+        "raw and limited distance"
+      ],
+      "challenge": "Получить одинаковое перемещение за равное время при одинаковом вводе.",
+      "lessonIds": [
+        "L01-velocity",
+        "L01-player-control"
+      ]
+    },
+    {
+      "id": "diagonal-movement",
+      "status": "ready",
+      "question": "Почему W+D ускоряет персонажа без нормализации?",
+      "controls": [
+        "input axes",
+        "normalize toggle",
+        "speed",
+        "simulated 30/60/144 FPS trial",
+        "play/pause/step",
+        "virtual keys"
+      ],
+      "observables": [
+        "raw direction",
+        "velocity magnitude",
+        "trajectory",
+        "raw and limited distance"
+      ],
+      "challenge": "Сравнить длины скоростей по оси и диагонали.",
+      "lessonIds": [
+        "L01-diagonal"
+      ]
+    },
+    {
+      "id": "crystal-collector",
+      "status": "ready",
+      "question": "Как связать все знания Beginner в одной игре?",
+      "controls": [
+        "keyboard",
+        "touch direction buttons",
+        "play/pause",
+        "single step",
+        "reset",
+        "debug overlay"
+      ],
+      "observables": [
+        "score",
+        "remaining crystals",
+        "game status",
+        "player position",
+        "simulation time",
+        "pickup radius",
+        "last collected ids"
+      ],
+      "challenge": "Собрать все кристаллы, не выйти за арену, перезапустить игру без двойного начисления.",
+      "lessonIds": [
+        "L01-arena",
+        "L01-collect",
+        "L01-score",
+        "L01-restart"
+      ]
+    }
+  ]
+}

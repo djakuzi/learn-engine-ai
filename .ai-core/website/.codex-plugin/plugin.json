@@ -1,0 +1,9 @@
+{
+  "name": "learn-website",
+  "version": "0.1.0",
+  "description": "Learn Engine: website",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "learn-website"
+  }
+}

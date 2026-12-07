@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "challenges": [
+    {
+      "id": "scene-cleanup",
+      "lesson": "L01-scene-lifecycle",
+      "title": "Build / Очистка сцены",
+      "prompt": "Реализуй createCleanup(stop, disconnect, dispose). Возвращённая функция выполняет три операции в заданном порядке ровно один раз; повторный вызов ничего не делает. Входные функции синхронные и не выбрасывают исключений.",
+      "starter": "function createCleanup(stop, disconnect, dispose) {\n  return () => dispose();\n}",
+      "solution": "function createCleanup(stop, disconnect, dispose) {\n  let closed = false;\n  return () => {\n    if (closed) return;\n    closed = true;\n    stop();\n    disconnect();\n    dispose();\n  };\n}",
+      "tests": "test('Порядок завершения',()=>{const a=[];createCleanup(()=>a.push('stop'),()=>a.push('disconnect'),()=>a.push('dispose'))();equal(a,['stop','disconnect','dispose']);});\ntest('Повторное закрытие',()=>{let n=0;const f=createCleanup(()=>n++,()=>n++,()=>n++);f();f();equal(n,3);});\ntest('Независимые владельцы',()=>{let n=0;const a=createCleanup(()=>n++,()=>{},()=>{}),b=createCleanup(()=>n++,()=>{},()=>{});a();b();a();equal(n,2);});",
+      "hint": "Храни флаг в замыкании отдельного экземпляра, не глобально. Останови источники обновления до освобождения ресурса."
+    },
+    {
+      "id": "position-ground",
+      "lesson": "L01-position",
+      "title": "Build / Размещение на поверхности",
+      "prompt": "Реализуй groundCenter(x,z,floorY,height). Для центрированного объекта с неотрицательной высотой верни [x,y,z], где нижняя грань касается горизонтального пола floorY. Все аргументы в мировых единицах, родитель без преобразований.",
+      "starter": "function groundCenter(x,z,floorY,height) {\n  return [x,floorY,z];\n}",
+      "solution": "function groundCenter(x,z,floorY,height) {\n  return [x,floorY + height / 2,z];\n}",
+      "tests": "test('Пол на нуле',()=>equal(groundCenter(2,-3,0,2),[2,1,-3]));\ntest('Поднятая платформа',()=>equal(groundCenter(-4,1,5,4),[-4,7,1]));\ntest('Нулевая высота и отрицательный пол',()=>equal(groundCenter(1,2,-3,0),[1,-3,2]));",
+      "hint": "Позиция центра выше нижней грани на половину высоты."
+    },
+    {
+      "id": "unit-conversion",
+      "lesson": "L01-scalars",
+      "title": "Bug Hunt / Единицы времени",
+      "prompt": "Исправь travelMeters(speedMps,elapsedMs): вернуть путь в метрах при постоянной неотрицательной скорости в м/с и времени в миллисекундах.",
+      "starter": "function travelMeters(speedMps,elapsedMs) {\n  return speedMps * elapsedMs;\n}",
+      "solution": "function travelMeters(speedMps,elapsedMs) {\n  return speedMps * (elapsedMs / 1000);\n}",
+      "tests": "test('Полсекунды',()=>near(travelMeters(6,500),3));\ntest('Четверть секунды',()=>near(travelMeters(2.4,250),.6));\ntest('Нулевой интервал и скорость',()=>{near(travelMeters(4,0),0);near(travelMeters(0,2000),0);});",
+      "hint": "Сначала приведи миллисекунды к секундам; размерность м/с × с = м."
+    },
+    {
+      "id": "vector-displacement",
+      "lesson": "L01-vector-operations",
+      "title": "Bug Hunt / Смещение",
+      "prompt": "Исправь displacement(from, to), возвращающую массив [x,y,z] от from к to. Входы — массивы из трёх конечных чисел. Не изменяй их.",
+      "starter": "function displacement(from, to) {\n  return from.map((v, i) => v - to[i]);\n}",
+      "solution": "function displacement(from, to) {\n  return to.map((v, i) => v - from[i]);\n}",
+      "tests": "test('Направление к цели',()=>equal(displacement([1,2,3],[4,0,8]),[3,-2,5]));\ntest('Совпадающие точки',()=>equal(displacement([2,3,4],[2,3,4]),[0,0,0]));\ntest('Обратное направление и неизменность',()=>{const a=Object.freeze([-1,2,0]),b=Object.freeze([1,0,3]);equal(displacement(b,a),[-2,2,-3]);equal(a,[-1,2,0]);});",
+      "hint": "Вычитай начальную точку из конечной. Подстановка результата в from + displacement должна давать to."
+    },
+    {
+      "id": "vector-magnitude",
+      "lesson": "L01-vector-length",
+      "title": "Build / Длина вектора",
+      "prompt": "Реализуй magnitude(v) для массива из трёх конечных чисел. Поддержи ноль, отрицательные компоненты и очень большие конечные значения, если истинная длина представима.",
+      "starter": "function magnitude(v) {\n  return 0;\n}",
+      "solution": "function magnitude(v) {\n  return Math.hypot(...v);\n}",
+      "tests": "test('3D длина',()=>near(magnitude([1,2,2]),3));\ntest('Ноль и знаки',()=>{near(magnitude([0,0,0]),0);near(magnitude([-3,0,-4]),5);});\ntest('Большие значения без переполнения квадрата',()=>{const n=magnitude([3e200,4e200,0]);near(n/1e200,5);});",
+      "hint": "Math.hypot вычисляет евклидову длину без промежуточного переполнения квадратов для обычных конечных результатов."
+    },
+    {
+      "id": "pickup-distance",
+      "lesson": "L01-distance",
+      "title": "Bug Hunt / Радиус взаимодействия",
+      "prompt": "Исправь inRange(a,b,radius). Точки — массивы [x,y,z], радиус конечный и неотрицательный; граница включена.",
+      "starter": "function inRange(a,b,radius) {\n  return Math.hypot(b[0]-a[0], b[2]-a[2]) < radius;\n}",
+      "solution": "function inRange(a,b,radius) {\n  return Math.hypot(...b.map((v,i)=>v-a[i])) <= radius;\n}",
+      "tests": "test('Граница включена',()=>equal(inRange([0,0,0],[3,4,0],5),true));\ntest('Высота учитывается',()=>equal(inRange([0,0,0],[0,6,0],5),false));\ntest('Нулевой радиус',()=>{equal(inRange([1,2,3],[1,2,3],0),true);equal(inRange([1,2,3],[1,2,4],0),false);});",
+      "hint": "Уточни, требуется 3D-дистанция или только XZ. Здесь три компоненты и <=."
+    },
+    {
+      "id": "angle-conversion",
+      "lesson": "L01-angles",
+      "title": "Bug Hunt / Единицы угла",
+      "prompt": "Исправь degreesToRadians(deg) и radiansToDegrees(rad). Не ограничивай диапазон: −90°, 360° и 720° допустимы.",
+      "starter": "function degreesToRadians(deg) { return deg / 180; }\nfunction radiansToDegrees(rad) { return rad * 180; }",
+      "solution": "function degreesToRadians(deg) { return deg * Math.PI / 180; }\nfunction radiansToDegrees(rad) { return rad * 180 / Math.PI; }",
+      "tests": "test('Четверть оборота',()=>near(degreesToRadians(90),Math.PI/2));\ntest('Знаки и полные обороты',()=>{near(degreesToRadians(-90),-Math.PI/2);near(radiansToDegrees(4*Math.PI),720);});\ntest('Обратимость',()=>{for(const x of [-45,0,31.5,720])near(radiansToDegrees(degreesToRadians(x)),x);});",
+      "hint": "180 градусов соответствуют π радианам."
+    },
+    {
+      "id": "lerp-position",
+      "lesson": "L01-interpolation",
+      "title": "Build / Интерполяция позиции",
+      "prompt": "Реализуй lerpPosition(a,b,t,clamp). a,b — массивы [x,y,z]. При clamp=true ограничивай t диапазоном [0,1], иначе разрешай экстраполяцию. Не меняй входы.",
+      "starter": "function lerpPosition(a,b,t,clamp) {\n  return a;\n}",
+      "solution": "function lerpPosition(a,b,t,clamp) {\n  const k=clamp?Math.max(0,Math.min(1,t)):t;\n  return a.map((v,i)=>v+(b[i]-v)*k);\n}",
+      "tests": "test('Середина',()=>equal(lerpPosition([0,2,4],[4,0,-4],.5,false),[2,1,0]));\ntest('Экстраполяция и clamp',()=>{equal(lerpPosition([0,0,0],[2,4,6],1.5,false),[3,6,9]);equal(lerpPosition([0,0,0],[2,4,6],1.5,true),[2,4,6]);});\ntest('Границы и неизменность',()=>{const a=Object.freeze([2,3,4]),b=Object.freeze([0,1,2]);equal(lerpPosition(a,b,-1,true),[2,3,4]);equal(lerpPosition(a,b,1,false),[0,1,2]);});",
+      "hint": "Вычисли коэффициент один раз, затем используй его для каждой компоненты."
+    },
+    {
+      "id": "translate-vertices",
+      "lesson": "L01-translation",
+      "title": "Build / Перенос сетки",
+      "prompt": "Реализуй translateVertices(vertices,offset): для массива точек [x,y,z] и смещения [dx,dy,dz] верни новые точки. Входная сетка и смещение не мутируют.",
+      "starter": "function translateVertices(vertices,offset) {\n  return vertices.map(()=>offset);\n}",
+      "solution": "function translateVertices(vertices,offset) {\n  return vertices.map(p=>p.map((v,i)=>v+offset[i]));\n}",
+      "tests": "test('Перенос двух точек',()=>equal(translateVertices([[1,0,0],[3,0,0]],[-2,4,1]),[[-1,4,1],[1,4,1]]));\ntest('Нулевое смещение',()=>equal(translateVertices([[2,-4,7]],[0,0,0]),[[2,-4,7]]));\ntest('Не изменяет и не разделяет исходные точки',()=>{const v=[[1,2,3]],d=[1,1,1];const r=translateVertices(v,d);r[0][0]=42;equal(v,[[1,2,3]]);equal(d,[1,1,1]);});",
+      "hint": "Каждой вершине прибавь один и тот же offset, создавая новый массив."
+    },
+    {
+      "id": "rotate-z",
+      "lesson": "L01-rotation",
+      "title": "Build / Вращение вокруг Z",
+      "prompt": "Реализуй rotateZ(point,radians) для правосторонней системы: активное вращение вокруг Z через начало. Верни новую тройку, не меняй Z и исходную точку.",
+      "starter": "function rotateZ([x,y,z],radians) {\n  return [x,y,z];\n}",
+      "solution": "function rotateZ([x,y,z],radians) {\n  const c=Math.cos(radians),s=Math.sin(radians);\n  return [x*c-y*s,x*s+y*c,z];\n}",
+      "tests": "test('Четверть оборота',()=>{const p=rotateZ([1,0,4],Math.PI/2);near(p[0],0);near(p[1],1);near(p[2],4);});\ntest('Отрицательный угол',()=>{const p=rotateZ([0,2,-1],-Math.PI/2);near(p[0],2);near(p[1],0);near(p[2],-1);});\ntest('Длина сохраняется',()=>{const a=[3,-4,2],b=rotateZ(a,.37);near(Math.hypot(...a),Math.hypot(...b));equal(a,[3,-4,2]);});",
+      "hint": "Используй cos и sin; угол уже в радианах, Z не участвует в плоском повороте."
+    },
+    {
+      "id": "scale-extent",
+      "lesson": "L01-scale",
+      "title": "Build / Габариты после масштаба",
+      "prompt": "Реализуй scaledExtent(size,scale) для трёх неотрицательных исходных размеров и конечных масштабов, включая отрицательные. Верни неотрицательные габариты по каждой локальной оси, без учёта вращения.",
+      "starter": "function scaledExtent(size,scale) {\n  return size.map((v,i)=>v*scale[i]);\n}",
+      "solution": "function scaledExtent(size,scale) {\n  return size.map((v,i)=>v*Math.abs(scale[i]));\n}",
+      "tests": "test('Разные масштабы осей',()=>equal(scaledExtent([2,3,4],[2,.5,1]),[4,1.5,4]));\ntest('Отрицательный масштаб отражает, но размер положителен',()=>equal(scaledExtent([2,3,4],[-1,1,-2]),[2,3,8]));\ntest('Схлопнутая ось',()=>equal(scaledExtent([2,3,4],[1,0,1]),[2,0,4]));",
+      "hint": "Размер — длина, а знак масштаба описывает отражение."
+    },
+    {
+      "id": "parent-transform",
+      "lesson": "L01-scene-graph",
+      "title": "Build / Наследование Transform",
+      "prompt": "Реализуй childWorld(parent,local). parent={x,z,angle,scale}: angle в радианах вокруг +Y, scale равномерный; local={x,z}. Сначала масштаб, затем поворот, затем перенос.",
+      "starter": "function childWorld(parent, local) {\n  return {x: parent.x+local.x, z: parent.z+local.z};\n}",
+      "solution": "function childWorld(parent, local) {\n  const x=local.x*parent.scale,z=local.z*parent.scale;\n  const c=Math.cos(parent.angle),s=Math.sin(parent.angle);\n  return {x:parent.x+c*x+s*z,z:parent.z-s*x+c*z};\n}",
+      "tests": "test('Поворот вокруг Y',()=>{const p=childWorld({x:0,z:0,angle:Math.PI/2,scale:1},{x:2,z:0});near(p.x,0);near(p.z,-2);});\ntest('Масштаб затем перенос',()=>equal(childWorld({x:4,z:3,angle:0,scale:2},{x:1,z:2}),{x:6,z:7}));\ntest('Локальный ноль остаётся у родителя',()=>equal(childWorld({x:3,z:-2,angle:1,scale:3},{x:0,z:0}),{x:3,z:-2}));",
+      "hint": "Для правой системы вокруг +Y: x′=cos(a)x+sin(a)z; z′=−sin(a)x+cos(a)z."
+    },
+    {
+      "id": "indexed-quad",
+      "lesson": "L01-geometry",
+      "title": "Build / Индексированная поверхность",
+      "prompt": "Реализуй makeQuadIndices(a,b,c,d), где четыре разные вершины перечислены по периметру выпуклого четырёхугольника. Верни две тройки [a,b,c] и [a,c,d], с согласованным обходом и общей диагональю a–c.",
+      "starter": "function makeQuadIndices(a,b,c,d) {\n  return [[a,b,c],[a,d,c]];\n}",
+      "solution": "function makeQuadIndices(a,b,c,d) {\n  return [[a,b,c],[a,c,d]];\n}",
+      "tests": "test('Два треугольника',()=>equal(makeQuadIndices(0,1,2,3),[[0,1,2],[0,2,3]]));\ntest('Непоследовательные индексы',()=>equal(makeQuadIndices(9,4,7,2),[[9,4,7],[9,7,2]]));\ntest('Общая диагональ направлена противоположно',()=>{const [u,v]=makeQuadIndices(5,6,8,10);equal([u[2],u[0]],[v[1],v[0]]);equal([u[0],u[2]],[v[0],v[1]]);});",
+      "hint": "Во втором треугольнике обойди общую диагональ в обратном направлении относительно первого."
+    },
+    {
+      "id": "material-isolation",
+      "lesson": "L01-material",
+      "title": "Bug Hunt / Общий материал",
+      "prompt": "Исправь recolor(mesh,newColor), где mesh.material — обычный учебный объект {color,roughness}. Измени цвет только данного Mesh, не изменив общий исходный материал и сохранив roughness. Верни новый объект материала. В этой задаче нет вложенных свойств и GPU-ресурсов.",
+      "starter": "function recolor(mesh,newColor) {\n  mesh.material.color=newColor;\n  return mesh.material;\n}",
+      "solution": "function recolor(mesh,newColor) {\n  mesh.material={...mesh.material,color:newColor};\n  return mesh.material;\n}",
+      "tests": "test('Другой объект не перекрашивается',()=>{const m={color:'blue',roughness:.5},a={material:m},b={material:m};recolor(a,'red');equal(b.material.color,'blue');equal(a.material.color,'red');});\ntest('Сохраняет параметры',()=>equal(recolor({material:{color:'green',roughness:.2}},'white'),{color:'white',roughness:.2}));\ntest('Возвращает и назначает новый объект',()=>{const m={color:'a',roughness:1},a={material:m};const r=recolor(a,'b');equal(r===a.material,true);equal(r===m,false);});",
+      "hint": "Создай новый объект с копией параметров. В Three.js вместо spread используется material.clone()."
+    },
+    {
+      "id": "sync-door",
+      "lesson": "L01-object-state",
+      "title": "Build / Синхронизация двери",
+      "prompt": "Реализуй syncDoor(state,view), где state={open:boolean}, view={rotationY:number,visible:boolean}. Обнови rotationY на PI/2 для открытой двери или 0 для закрытой. Не изменяй state и visible. Возврат не требуется.",
+      "starter": "function syncDoor(state,view) {\n  if (state.open) view.rotationY += Math.PI/2;\n}",
+      "solution": "function syncDoor(state,view) {\n  view.rotationY=state.open?Math.PI/2:0;\n}",
+      "tests": "test('Открытая дверь',()=>{const v={rotationY:0,visible:true};syncDoor({open:true},v);near(v.rotationY,Math.PI/2);});\ntest('Повторная синхронизация и закрытие',()=>{const v={rotationY:0,visible:true};syncDoor({open:true},v);syncDoor({open:true},v);near(v.rotationY,Math.PI/2);syncDoor({open:false},v);near(v.rotationY,0);});\ntest('Не меняет другие данные',()=>{const s=Object.freeze({open:true}),v={rotationY:0,visible:false};syncDoor(s,v);equal(s,{open:true});equal(v.visible,false);});",
+      "hint": "Синхронизация задаёт абсолютную ориентацию по состоянию, а не добавляет угол при каждом кадре."
+    },
+    {
+      "id": "fov-height",
+      "lesson": "L01-fov",
+      "title": "Build / Размер видимой области",
+      "prompt": "Реализуй viewSize(fovDeg,depth,aspect) → {width,height}. FOV вертикальный, 0 < fovDeg < 180, depth и aspect положительны.",
+      "starter": "function viewSize(fovDeg,depth,aspect) {\n  return {width:0,height:0};\n}",
+      "solution": "function viewSize(fovDeg,depth,aspect) {\n  const height=2*depth*Math.tan(fovDeg*Math.PI/360);\n  return {width:height*aspect,height};\n}",
+      "tests": "test('90 градусов на глубине 5',()=>{const v=viewSize(90,5,1);near(v.height,10);near(v.width,10);});\ntest('Aspect меняет ширину',()=>{const v=viewSize(90,5,2);near(v.height,10);near(v.width,20);});\ntest('Глубина удваивает обе величины',()=>{const a=viewSize(60,3,1.5),b=viewSize(60,6,1.5);near(b.width,2*a.width);near(b.height,2*a.height);});",
+      "hint": "Используй половину вертикального угла и переведи её в радианы."
+    },
+    {
+      "id": "depth-check",
+      "lesson": "L01-clipping",
+      "title": "Bug Hunt / Границы камеры",
+      "prompt": "Исправь withinDepth(depth,near,far) для глубины точки в координатах взгляда. near и far валидны, 0 < near < far. Включи обе границы; NaN и бесконечность не проходят. Проверка относится только к глубине.",
+      "starter": "function withinDepth(depth,near,far) {\n  return depth>near && depth<far;\n}",
+      "solution": "function withinDepth(depth,near,far) {\n  return Number.isFinite(depth) && depth>=near && depth<=far;\n}",
+      "tests": "test('Границы включены',()=>{equal(withinDepth(1,1,10),true);equal(withinDepth(10,1,10),true);});\ntest('За плоскостями',()=>{equal(withinDepth(.9,1,10),false);equal(withinDepth(10.1,1,10),false);equal(withinDepth(-5,1,10),false);});\ntest('Середина и нечисловые глубины',()=>{equal(withinDepth(5,1,10),true);equal(withinDepth(NaN,1,10),false);equal(withinDepth(Infinity,1,10),false);});",
+      "hint": "Используй включённый интервал и проверь конечность числа."
+    },
+    {
+      "id": "buffer-size",
+      "lesson": "L01-viewport",
+      "title": "Build / Размер буфера",
+      "prompt": "Реализуй bufferSize(width,height,dpr) для положительных CSS-размеров и DPR. Верни [floor(width*dpr),floor(height*dpr)]. В задании размеры подобраны так, что итоговые размерности не меньше 1.",
+      "starter": "function bufferSize(width,height,dpr) {\n  return [width,height];\n}",
+      "solution": "function bufferSize(width,height,dpr) {\n  return [Math.floor(width*dpr),Math.floor(height*dpr)];\n}",
+      "tests": "test('DPR=2',()=>equal(bufferSize(800,450,2),[1600,900]));\ntest('Дробный DPR',()=>equal(bufferSize(301,201,1.5),[451,301]));\ntest('Обычный дисплей',()=>equal(bufferSize(640,360,1),[640,360]));",
+      "hint": "Масштабируй обе размерности один раз и округли вниз согласно контракту."
+    },
+    {
+      "id": "light-brightness",
+      "lesson": "L01-lighting",
+      "title": "Build / Реакция поверхности",
+      "prompt": "Реализуй brightness(ambient,intensity,angleRad,lit) для неотрицательных ambient и intensity. Для unlit верни 1, иначе учебный коэффициент min(1, ambient + intensity * max(0, cos(angleRad))). Это не физическая BRDF.",
+      "starter": "function brightness(ambient,intensity,angleRad,lit) {\n  return ambient + intensity*Math.cos(angleRad);\n}",
+      "solution": "function brightness(ambient,intensity,angleRad,lit) {\n  return lit?Math.min(1,ambient+intensity*Math.max(0,Math.cos(angleRad))):1;\n}",
+      "tests": "test('Под углом 60 градусов',()=>near(brightness(.2,.8,Math.PI/3,true),.6));\ntest('Свет с обратной стороны и насыщение',()=>{near(brightness(.2,.8,Math.PI,true),.2);near(brightness(.5,2,0,true),1);});\ntest('Unlit не зависит от освещения',()=>near(brightness(0,0,Math.PI,false),1));",
+      "hint": "Не допускай отрицательного вклада направленного света; отдельно обработай unlit."
+    },
+    {
+      "id": "frame-rate-window",
+      "lesson": "L01-frame-time",
+      "title": "Bug Hunt / Нерегулярные кадры",
+      "prompt": "Исправь averageFps(intervalsMs) для непустого массива положительных конечных интервалов в миллисекундах. Верни число интервалов / суммарное время в секундах.",
+      "starter": "function averageFps(intervalsMs) {\n  return intervalsMs.reduce((sum,dt)=>sum+1000/dt,0)/intervalsMs.length;\n}",
+      "solution": "function averageFps(intervalsMs) {\n  return intervalsMs.length*1000/intervalsMs.reduce((sum,dt)=>sum+dt,0);\n}",
+      "tests": "test('Равномерные кадры',()=>near(averageFps([20,20,20]),50));\ntest('Один долгий кадр',()=>near(averageFps([10,10,40]),50));\ntest('Интервалы в миллисекундах',()=>near(averageFps([8,8,8,56]),50));",
+      "hint": "Суммируй время, а не мгновенные частоты."
+    },
+    {
+      "id": "single-loop",
+      "lesson": "L01-loop",
+      "title": "Build / Единственный цикл",
+      "prompt": "Реализуй makeLoop(request,cancel,update,render), возвращающий start и stop. request планирует один callback и возвращает ID, cancel удаляет запрос; функции синхронные, callback вызывается позже. Повторный start и stop безопасны, update/render не вызывают start/stop изнутри. После выполнения callback планируется один новый.",
+      "starter": "function makeLoop(request,cancel,update,render) {\n  return {start(){request(t=>{update(t);render();});},stop(){}};\n}",
+      "solution": "function makeLoop(request,cancel,update,render) {\n  let running=false,id=null;\n  function frame(t){\n    id=null;\n    if(!running)return;\n    update(t);render();\n    id=request(frame);\n  }\n  return {\n    start(){if(running)return;running=true;id=request(frame);},\n    stop(){running=false;if(id!==null)cancel(id);id=null;}\n  };\n}",
+      "tests": "function fixture(){const queue=new Map(),log=[];let serial=0;const api=makeLoop(cb=>{const id=serial++;queue.set(id,cb);return id;},id=>queue.delete(id),t=>log.push(t),()=>log.push('render'));return {api,queue,log,frame(t){const [id,cb]=queue.entries().next().value;queue.delete(id);cb(t);}};}\ntest('Единственный запрос',()=>{const f=fixture();f.api.start();f.api.start();equal(f.queue.size,1);});\ntest('Порядок и новый кадр',()=>{const f=fixture();f.api.start();f.frame(16);equal(f.log,[16,'render']);equal(f.queue.size,1);});\ntest('Отмена ID 0 и повторный запуск',()=>{const f=fixture();f.api.start();f.api.stop();f.api.stop();equal(f.queue.size,0);f.api.start();equal(f.queue.size,1);f.api.stop();equal(f.queue.size,0);});",
+      "hint": "Храни running и ID отдельно. ID 0 допустим: проверяй null, а не истинность."
+    },
+    {
+      "id": "pause-clock",
+      "lesson": "L01-pause-resume",
+      "title": "Bug Hunt / Временная база",
+      "prompt": "Реализуй makeClock(limit), возвращающий {sample,pause}. sample(timestampMs) возвращает секунды с прошлого sample, первый вызов после создания или pause возвращает 0. Интервалы монотонны внутри запуска; limit — положительный предел в секундах. pause забывает предыдущий timestamp.",
+      "starter": "function makeClock(limit) {\n  let previous=null;\n  return {sample(t){const dt=previous===null?0:Math.min(limit,(t-previous)/1000);previous=t;return dt;},pause(){}};\n}",
+      "solution": "function makeClock(limit) {\n  let previous=null;\n  return {\n    sample(t){const dt=previous===null?0:Math.min(limit,(t-previous)/1000);previous=t;return dt;},\n    pause(){previous=null;}\n  };\n}",
+      "tests": "test('Начало и обычный кадр',()=>{const c=makeClock(.1);near(c.sample(0),0);near(c.sample(16),.016);});\ntest('Пауза не начисляет время',()=>{const c=makeClock(.1);c.sample(100);c.sample(120);c.pause();near(c.sample(10000),0);near(c.sample(10020),.02);});\ntest('Длинный интервал и повторная пауза',()=>{const c=makeClock(.1);c.sample(0);near(c.sample(1000),.1);c.pause();c.pause();near(c.sample(5000),0);});",
+      "hint": "При паузе previous становится null, а не 0; после первого sample база снова валидна."
+    },
+    {
+      "id": "integrate-velocity",
+      "lesson": "L01-velocity",
+      "title": "Build / Интегрирование скорости",
+      "prompt": "Реализуй advance(p,v,dt): p и v — тройки чисел; скорость постоянна на интервале, dt неотрицателен и выражен в секундах. Верни новую позицию, входы не меняй.",
+      "starter": "function advance(p,v,dt) {\n  return p.map((x,i)=>x+v[i]);\n}",
+      "solution": "function advance(p,v,dt) {\n  return p.map((x,i)=>x+v[i]*dt);\n}",
+      "tests": "test('Дробный интервал',()=>equal(advance([2,0,4],[3,0,-4],.5),[3.5,0,2]));\ntest('Нулевой шаг',()=>equal(advance([1,2,3],[4,5,6],0),[1,2,3]));\ntest('Разбиение постоянной скорости',()=>{const p=[1,2,3],v=[4,-2,8];equal(advance(advance(p,v,.25),v,.5),advance(p,v,.75));equal(p,[1,2,3]);});",
+      "hint": "Прибавляй смещение v * dt, а не вектор скорости сам по себе."
+    },
+    {
+      "id": "pointer-delta",
+      "lesson": "L01-mouse",
+      "title": "Build / Накопление смещений",
+      "prompt": "Реализуй consumePointer(samples), где samples — массив {dx,dy} относительных смещений в CSS-пикселях. Верни сумму {dx,dy}, не меняя массив.",
+      "starter": "function consumePointer(samples) {\n  return samples.at(-1) ?? {dx:0,dy:0};\n}",
+      "solution": "function consumePointer(samples) {\n  return samples.reduce((sum,p)=>({dx:sum.dx+p.dx,dy:sum.dy+p.dy}),{dx:0,dy:0});\n}",
+      "tests": "test('Несколько событий за кадр',()=>equal(consumePointer([{dx:3,dy:1},{dx:4,dy:-2}]),{dx:7,dy:-1}));\ntest('Пустой кадр',()=>equal(consumePointer([]),{dx:0,dy:0}));\ntest('Обратное движение и неизменность',()=>{const a=Object.freeze([Object.freeze({dx:5,dy:-2}),Object.freeze({dx:-5,dy:2})]);equal(consumePointer(a),{dx:0,dy:0});equal(a.length,2);});",
+      "hint": "Сложи все события, а не только последнее. Очистка накопителя — отдельная операция владельца ввода."
+    },
+    {
+      "id": "movement-cap",
+      "lesson": "L01-diagonal",
+      "title": "Bug Hunt / Аналоговое направление",
+      "prompt": "Исправь capIntent({x,z}) — ограничь длину максимум до 1. Вектор с длиной меньше 1 сохраняется, ноль тоже.",
+      "starter": "function capIntent({x,z}) {\n  const d=Math.hypot(x,z);\n  return {x:x/d,z:z/d};\n}",
+      "solution": "function capIntent({x,z}) {\n  const d=Math.max(1,Math.hypot(x,z));\n  return {x:x/d,z:z/d};\n}",
+      "tests": "test('Диагональ',()=>{const v=capIntent({x:1,z:-1});near(Math.hypot(v.x,v.z),1);near(v.z,-Math.SQRT1_2);});\ntest('Слабый аналоговый ввод',()=>equal(capIntent({x:.25,z:0}),{x:.25,z:0}));\ntest('Нет ввода',()=>equal(capIntent({x:0,z:0}),{x:0,z:0}));",
+      "hint": "Делитель должен быть не меньше единицы."
+    },
+    {
+      "id": "aim-delta",
+      "lesson": "L01-camera-control",
+      "title": "Bug Hunt / Управление взглядом",
+      "prompt": "Исправь aimDelta(yaw,pitch,dx,dy,k) для yaw и pitch в градусах, dx/dy в CSS-пикселях, k в градусах на пиксель. Верни [yaw,pitch] после движения: yaw в [-180,180), pitch в [-85,85].",
+      "starter": "function aimDelta(yaw,pitch,dx,dy,k) {\n  return [yaw+dx*k,pitch+dy*k];\n}",
+      "solution": "function aimDelta(yaw,pitch,dx,dy,k) {\n  const y=((yaw+dx*k+180)%360+360)%360-180;\n  return [y,Math.max(-85,Math.min(85,pitch-dy*k))];\n}",
+      "tests": "test('Знак экранной оси Y',()=>equal(aimDelta(0,0,80,-40,.25),[20,10]));\ntest('Пересечение 180 и ограничение pitch',()=>equal(aimDelta(170,80,80,-80,.25),[-170,85]));\ntest('Отрицательные и многократные обороты',()=>equal(aimDelta(-170,-80,-1520,80,.25),[170,-85]));",
+      "hint": "Экранный Y направлен вниз. Остаток % в JavaScript может быть отрицательным, поэтому используй двойное приведение."
+    },
+    {
+      "id": "round-model",
+      "lesson": "L01-game-design",
+      "title": "01 / Модель раунда",
+      "prompt": "Реализуй createRound(layout). Создай новую позицию игрока, независимый массив кристаллов с collected: false, elapsed: 0 и status: ready. Не изменяй исходную конфигурацию.",
+      "starter": "function createRound(layout) {\n  // TODO: создать независимое состояние раунда\n  return null;\n}",
+      "solution": "function createRound(layout) {\n  return {\n    player: { x: 0, z: 0 },\n    crystals: layout.map(c => ({ ...c, collected: false })),\n    elapsed: 0,\n    status: 'ready'\n  };\n}",
+      "tests": "const layout = Object.freeze([Object.freeze({id: 4, x: -2, z: 3}), Object.freeze({id: 9, x: 5, z: 1})]);\ntest('Исходные режим и время', () => {\n  const round = createRound(layout);\n  equal(round.player, {x: 0, z: 0});\n  equal(round.elapsed, 0); equal(round.status, 'ready');\n});\ntest('Сохраняются id и координаты', () => {\n  equal(createRound(layout).crystals, [{id: 4,x:-2,z:3,collected:false},{id:9,x:5,z:1,collected:false}]);\n});\ntest('Два раунда не разделяют изменяемое состояние', () => {\n  const a = createRound(layout), b = createRound(layout);\n  a.player.x = 2; a.crystals[0].collected = true;\n  equal(b.player.x, 0); equal(b.crystals[0].collected, false);\n  equal(layout[0], {id: 4,x:-2,z:3});\n});",
+      "hint": "Копировать только массив недостаточно: отдельные записи тоже должны стать новыми объектами."
+    },
+    {
+      "id": "scene-binding",
+      "lesson": "L01-arena",
+      "title": "02 / Связь игровой модели со сценой",
+      "prompt": "Реализуй crystalViews(crystals, elapsed). Возвращай массив описаний объектов {id, position:{x,y,z}, visible}. y = 1.05 + sin(elapsed * 3 + id) * 0.13; собранный кристалл невидим. Это данные для Mesh, а не новые игровые правила.",
+      "starter": "function crystalViews(crystals, elapsed) {\n  // TODO: построить данные для графического адаптера\n  return [];\n}",
+      "solution": "function crystalViews(crystals, elapsed) {\n  return crystals.map(c => ({\n    id: c.id,\n    position: {x: c.x, y: 1.05 + Math.sin(elapsed * 3 + c.id) * 0.13, z: c.z},\n    visible: !c.collected\n  }));\n}",
+      "tests": "const crystals = Object.freeze([Object.freeze({id: 2,x:3,z:-1,collected:false}),Object.freeze({id:7,x:-2,z:4,collected:true})]);\ntest('Соответствие id и позиции на XZ', () => {\n  const v=crystalViews(crystals,0);\n  equal(v.map(c=>[c.id,c.position.x,c.position.z]), [[2,3,-1],[7,-2,4]]);\n});\ntest('Видимость зависит от состояния', () => {\n  equal(crystalViews(crystals,0).map(c=>c.visible),[true,false]);\n});\ntest('Высота изменяется только в представлении', () => {\n  const a=crystalViews(crystals,0),b=crystalViews(crystals,1);\n  near(a[0].position.y,1.05+Math.sin(2)*.13);\n  near(b[0].position.y,1.05+Math.sin(5)*.13);\n  equal(crystals[0], {id:2,x:3,z:-1,collected:false});\n});",
+      "hint": "Используй map. Сохраняй идентификатор; высоту вычисляй отдельно от координат XZ."
+    },
+    {
+      "id": "movement-pickup",
+      "lesson": "L01-collect",
+      "title": "03 / Движение и сбор",
+      "prompt": "Реализуй moveAndCollect(player, crystals, intent, dt). Скорость 4, граница центра ±6.55, радиус сбора 0.85 включительно. Ограничивай длину intent максимум до 1. Для положительного dt верни {player, crystals}, не изменяя вход. dt гарантированно в (0, 0.1].",
+      "starter": "function moveAndCollect(player, crystals, intent, dt) {\n  // TODO: направление, движение, границы, затем сбор\n  return { player, crystals };\n}",
+      "solution": "function moveAndCollect(player, crystals, intent, dt) {\n  const divisor = Math.max(1, Math.hypot(intent.x, intent.z));\n  const clamp = v => Math.max(-6.55, Math.min(6.55, v));\n  const next = {\n    x: clamp(player.x + intent.x / divisor * 4 * dt),\n    z: clamp(player.z + intent.z / divisor * 4 * dt)\n  };\n  return {player: next, crystals: crystals.map(c => ({...c,\n    collected: c.collected || Math.hypot(next.x-c.x, next.z-c.z) <= .85\n  }))};\n}",
+      "tests": "test('Диагональ не ускоряет движение', () => {\n  const {player}=moveAndCollect({x:0,z:0},[],{x:1,z:1},.1);\n  near(Math.hypot(player.x,player.z),.4);\n});\ntest('Аналоговый ввод не усиливается', () => {\n  near(moveAndCollect({x:0,z:0},[],{x:.25,z:0},.1).player.x,.1);\n});\ntest('Границы обеих осей', () => {\n  const {player}=moveAndCollect({x:6.5,z:-6.5},[],{x:1,z:-1},.1);\n  equal(player,{x:6.55,z:-6.55});\n});\ntest('Радиус включительно, исходник неизменен', () => {\n  const items=Object.freeze([Object.freeze({id:1,x:.85,z:0,collected:false}),Object.freeze({id:2,x:.86,z:0,collected:false}),Object.freeze({id:3,x:2,z:0,collected:true})]);\n  const {crystals}=moveAndCollect({x:0,z:0},items,{x:0,z:0},.1);\n  equal(crystals.map(c=>c.collected),[true,false,true]);\n  equal(items[0].collected,false);\n});\ntest('Сбор проверяется после перемещения', () => {\n  const result=moveAndCollect({x:0,z:0},[{id:1,x:1,z:0,collected:false}],{x:1,z:0},.1);\n  equal(result.crystals[0].collected,true);\n});",
+      "hint": "Сначала вычисли допустимую позицию, затем расстояния именно от неё. Math.max(1,length) сохраняет слабый аналоговый ввод."
+    },
+    {
+      "id": "score-mode",
+      "lesson": "L01-score",
+      "title": "04 / Счёт и завершение",
+      "prompt": "Реализуй summarize(crystals), возвращающую {score, remaining, won}, и transition(status, action, crystals). Пустой уровень здесь не считается победой. reset всегда ready; play переводит ready/paused в playing; pause переводит playing в paused; update переводит playing в won только при победе. Другие переходы оставляют режим прежним.",
+      "starter": "function summarize(crystals) {\n  // TODO: выводить данные из единственного источника\n  return {score: 0, remaining: 0, won: false};\n}\nfunction transition(status, action, crystals) {\n  // TODO: разрешённые переходы\n  return status;\n}",
+      "solution": "function summarize(crystals) {\n  const score = crystals.filter(c => c.collected).length;\n  return {score, remaining: crystals.length-score,\n    won: crystals.length > 0 && score === crystals.length};\n}\nfunction transition(status, action, crystals) {\n  if (action === 'reset') return 'ready';\n  if (action === 'play' && ['ready','paused'].includes(status)) return 'playing';\n  if (action === 'pause' && status === 'playing') return 'paused';\n  if (action === 'update' && status === 'playing' && summarize(crystals).won) return 'won';\n  return status;\n}",
+      "tests": "const partial=[{collected:true},{collected:false}], all=[{collected:true},{collected:true}];\ntest('Счёт и остаток',()=>equal(summarize(partial),{score:1,remaining:1,won:false}));\ntest('Последний предмет и пустой уровень',()=>{\n  equal(summarize(all),{score:2,remaining:0,won:true}); equal(summarize([]),{score:0,remaining:0,won:false});\n});\ntest('Запуск и пауза',()=>{\n  equal(transition('ready','play',partial),'playing'); equal(transition('playing','pause',partial),'paused'); equal(transition('paused','play',partial),'playing');\n});\ntest('Победа только при активном update, сброс обязателен',()=>{\n  equal(transition('playing','update',all),'won'); equal(transition('playing','update',partial),'playing'); equal(transition('paused','update',all),'paused'); equal(transition('won','play',all),'won'); equal(transition('won','reset',all),'ready');\n});",
+      "hint": "Проверяй каждый переход по двум условиям: команда и текущий режим. HUD не хранит отдельный счётчик."
+    },
+    {
+      "id": "reset-round",
+      "lesson": "L01-restart",
+      "title": "05 / Перезапуск без утечек",
+      "prompt": "Реализуй resetRound(services). Сначала вызови services.pause(), затем services.clearInput(), затем services.createRound(), передай новое состояние в services.render(state) и верни его. Не вызывай start или dispose: существующие ресурсы остаются. В тесте сервисы записывают порядок вызовов.",
+      "starter": "function resetRound(services) {\n  // TODO: восстановить раунд, а не пересоздавать приложение\n  return null;\n}",
+      "solution": "function resetRound(services) {\n  services.pause();\n  services.clearInput();\n  const state = services.createRound();\n  services.render(state);\n  return state;\n}",
+      "tests": "function fixture() {\n  const calls=[], fresh={status:'ready',player:{x:0,z:0}};\n  return {calls,fresh,services:{pause:()=>calls.push('pause'),clearInput:()=>calls.push('clear'),createRound:()=>{calls.push('create');return fresh;},render:s=>{if(s!==fresh)throw Error('render получил не новый state');calls.push('render');},start:()=>calls.push('start'),dispose:()=>calls.push('dispose')}};\n}\ntest('Правильный порядок и отсутствие лишних вызовов',()=>{\n  const f=fixture();resetRound(f.services);equal(f.calls,['pause','clear','create','render']);\n});\ntest('Возвращается именно новое состояние',()=>{\n  const f=fixture();if(resetRound(f.services)!==f.fresh)throw Error('Верни новый state');\n});\ntest('Повторный reset не запускает и не уничтожает цикл',()=>{\n  const f=fixture();resetRound(f.services);resetRound(f.services);equal(f.calls,['pause','clear','create','render','pause','clear','create','render']);\n});",
+      "hint": "Reset — команда контроллера. Вызовы pause и clear должны происходить до создания нового состояния."
+    }
+  ]
+}

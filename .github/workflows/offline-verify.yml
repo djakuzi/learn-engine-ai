@@ -1,0 +1,45 @@
+name: Offline / Verify preview
+on:
+  push:
+    branches: [release/beginner]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated exporter dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/learn-engine-offline" --no-save --package-lock=false mathjax-full@3.2.1
+          echo "NODE_PATH=$RUNNER_TEMP/learn-engine-offline/node_modules" >> "$GITHUB_ENV"
+          python -m pip install mistune==3.2.1 playwright==1.57.0
+          sudo apt-get update
+          sudo apt-get install -y graphviz
+          python -m playwright install --with-deps chromium
+          python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print("CHROMIUM_PATH="+p.chromium.executable_path); p.stop()' >> "$GITHUB_ENV"
+      - run: npm run verify:core
+      - run: python tools/project/browser-first-scene-preview.py
+      - run: python tools/project/offline/browser.py
+      - run: python tools/project/offline/browser-hub.py
+      - name: Verify code editors in batches
+        run: |
+          count=$(node -p "require('./curriculum/challenges.json').challenges.length")
+          for ((start=0; start<count; start+=6)); do
+            python -u tools/project/browser-challenges.py --start "$start" --limit 6
+          done
+      - run: python tools/project/offline/export.py "$RUNNER_TEMP/learn-engine-offline.html"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: beginner-offline-preview
+          path: ${{ runner.temp }}/learn-engine-offline.html
+          if-no-files-found: error

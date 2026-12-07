@@ -1,0 +1,1274 @@
+{
+  "schemaVersion": 1,
+  "levels": [
+    {
+      "id": 1,
+      "slug": "beginner",
+      "title": "Game Development Foundations",
+      "status": "ready",
+      "project": "Crystal Collector",
+      "modules": [
+        "introduction",
+        "first-3d-scene",
+        "3d-space",
+        "game-mathematics",
+        "transformations",
+        "game-objects",
+        "camera-and-rendering",
+        "game-time",
+        "movement-and-input",
+        "first-game"
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "junior",
+      "title": "Gameplay Programming",
+      "status": "planned",
+      "project": "Action Platformer",
+      "modules": [
+        "game-math-ii",
+        "kinematics",
+        "forces-and-impulse",
+        "fixed-timestep",
+        "collision-detection",
+        "collision-response",
+        "character-controller",
+        "animation",
+        "finite-state-machines",
+        "combat-mechanics",
+        "game-feel"
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "middle",
+      "title": "Game Systems",
+      "status": "planned",
+      "project": "Dungeon Explorer",
+      "modules": [
+        "game-architecture",
+        "ecs",
+        "system-scheduling",
+        "event-systems",
+        "resource-management",
+        "asset-loading",
+        "behavior-trees",
+        "utility-ai",
+        "pathfinding",
+        "navigation",
+        "procedural-generation",
+        "serialization",
+        "game-testing"
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "senior",
+      "title": "Computer Graphics",
+      "status": "planned",
+      "project": "Custom Renderer",
+      "modules": [
+        "matrices",
+        "quaternions",
+        "coordinate-spaces",
+        "gpu-architecture",
+        "rendering-pipeline",
+        "webgl",
+        "glsl",
+        "textures",
+        "lighting-models",
+        "pbr",
+        "shadows",
+        "rendering-techniques",
+        "post-processing",
+        "webgpu"
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "expert",
+      "title": "Advanced Game Engineering",
+      "status": "planned",
+      "project": "Multiplayer Arena",
+      "modules": [
+        "network-foundations",
+        "authoritative-server",
+        "state-synchronization",
+        "network-interpolation",
+        "prediction",
+        "reconciliation",
+        "rollback",
+        "determinism",
+        "cpu-profiling",
+        "gpu-profiling",
+        "memory-optimization",
+        "spatial-structures",
+        "rendering-optimization",
+        "parallel-computing"
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "boss",
+      "title": "Game Engine Architecture",
+      "status": "planned",
+      "project": "Own Game Engine",
+      "modules": [
+        "engine-contracts",
+        "core-runtime",
+        "memory-architecture",
+        "engine-scheduler",
+        "data-oriented-design",
+        "renderer-architecture",
+        "physics-integration",
+        "platform-abstraction",
+        "asset-pipeline",
+        "scene-serialization",
+        "editor-architecture",
+        "development-tools",
+        "plugin-system",
+        "build-system"
+      ]
+    }
+  ],
+  "lessons": [
+    {
+      "id": "L01-game-model",
+      "level": 1,
+      "module": "introduction",
+      "title": "Игра как исполняемая система",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/introduction/sections/game-model.md",
+      "prerequisites": [],
+      "concepts": [
+        "game-state",
+        "game-rules",
+        "simulation-presentation"
+      ],
+      "objectives": [
+        "Разделить правила, состояние и отображение"
+      ],
+      "assessment": "По сценарию выделить данные и правила игры",
+      "examples": [
+        "game-state"
+      ]
+    },
+    {
+      "id": "L01-web-vs-game",
+      "level": 1,
+      "module": "introduction",
+      "title": "От событий к непрерывному обновлению",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/introduction/sections/web-vs-game.md",
+      "prerequisites": [
+        "L01-game-model"
+      ],
+      "concepts": [
+        "event-driven-vs-continuous"
+      ],
+      "objectives": [
+        "Сравнить событийное приложение и игру"
+      ],
+      "assessment": "Объяснить, почему движение не должно зависеть только от событий клавиатуры",
+      "examples": []
+    },
+    {
+      "id": "L01-engine-roles",
+      "level": 1,
+      "module": "introduction",
+      "title": "Движок, фреймворк и графическая библиотека",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/introduction/sections/engine-roles.md",
+      "prerequisites": [
+        "L01-game-model"
+      ],
+      "concepts": [
+        "engine-library-framework",
+        "game-subsystems"
+      ],
+      "objectives": [
+        "Выбрать инструмент по ответственности"
+      ],
+      "assessment": "Классифицировать рендерер, симуляцию и ввод без смешивания ролей",
+      "examples": []
+    },
+    {
+      "id": "L01-setup",
+      "level": 1,
+      "module": "first-3d-scene",
+      "title": "Окружение и запуск примера",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/first-3d-scene/sections/setup.md",
+      "prerequisites": [
+        "L01-engine-roles"
+      ],
+      "concepts": [
+        "module-setup",
+        "development-server"
+      ],
+      "objectives": [
+        "Запустить локальный ES module с Three.js"
+      ],
+      "assessment": "Воспроизвести запуск из чистого проекта",
+      "examples": []
+    },
+    {
+      "id": "L01-scene-bootstrap",
+      "level": 1,
+      "module": "first-3d-scene",
+      "title": "Первая 3D-сцена",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/first-3d-scene/sections/scene-bootstrap.md",
+      "prerequisites": [
+        "L01-setup"
+      ],
+      "concepts": [
+        "canvas",
+        "scene",
+        "renderer",
+        "mesh",
+        "camera"
+      ],
+      "objectives": [
+        "Собрать видимую сцену из базовых компонентов"
+      ],
+      "assessment": "Добавить второй объект и изменить цвет без готового шаблона",
+      "examples": [
+        "first-scene"
+      ]
+    },
+    {
+      "id": "L01-scene-lifecycle",
+      "level": 1,
+      "module": "first-3d-scene",
+      "title": "Жизненный цикл сцены",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/first-3d-scene/sections/scene-lifecycle.md",
+      "prerequisites": [
+        "L01-scene-bootstrap"
+      ],
+      "concepts": [
+        "graphics-resource-disposal",
+        "resize"
+      ],
+      "objectives": [
+        "Корректно создать и уничтожить простую сцену"
+      ],
+      "assessment": "Проверить resize и очистку ресурсов при повторном mount",
+      "examples": [
+        "scene-lifecycle"
+      ]
+    },
+    {
+      "id": "L01-axes",
+      "level": 1,
+      "module": "3d-space",
+      "title": "Трёхмерное пространство и оси",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/3d-space/sections/axes.md",
+      "prerequisites": [
+        "L01-scene-bootstrap"
+      ],
+      "concepts": [
+        "coordinate-axis",
+        "origin",
+        "units"
+      ],
+      "objectives": [
+        "Ориентироваться в XYZ и выбирать единицы"
+      ],
+      "assessment": "Разместить три объекта по заданным координатам",
+      "examples": [
+        "xyz-playground"
+      ]
+    },
+    {
+      "id": "L01-handedness",
+      "level": 1,
+      "module": "3d-space",
+      "title": "Ориентация системы координат",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/3d-space/sections/handedness.md",
+      "prerequisites": [
+        "L01-axes"
+      ],
+      "concepts": [
+        "handedness"
+      ],
+      "objectives": [
+        "Различать правую и левую системы"
+      ],
+      "assessment": "Сравнить ориентации осей и направление поворота",
+      "examples": [
+        "coordinate-systems"
+      ]
+    },
+    {
+      "id": "L01-position",
+      "level": 1,
+      "module": "3d-space",
+      "title": "Позиция точки и объекта",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/3d-space/sections/position.md",
+      "prerequisites": [
+        "L01-axes"
+      ],
+      "concepts": [
+        "point-position"
+      ],
+      "objectives": [
+        "Отличать координаты точки от смещения"
+      ],
+      "assessment": "Построить точки по координатам и объяснить их положение",
+      "examples": [
+        "xyz-playground"
+      ]
+    },
+    {
+      "id": "L01-scalars",
+      "level": 1,
+      "module": "game-mathematics",
+      "title": "Скалярные величины и единицы",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-mathematics/sections/scalars.md",
+      "prerequisites": [
+        "L01-position"
+      ],
+      "concepts": [
+        "scalar",
+        "dimensional-analysis"
+      ],
+      "objectives": [
+        "Различать величину и её единицу"
+      ],
+      "assessment": "Проверить согласованность единиц простых выражений",
+      "examples": []
+    },
+    {
+      "id": "L01-vectors",
+      "level": 1,
+      "module": "game-mathematics",
+      "title": "Векторы и компоненты",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-mathematics/sections/vectors.md",
+      "prerequisites": [
+        "L01-scalars",
+        "L01-position"
+      ],
+      "concepts": [
+        "vector",
+        "vector-components"
+      ],
+      "objectives": [
+        "Различать точку, смещение и направление"
+      ],
+      "assessment": "Построить вектор между двумя точками",
+      "examples": [
+        "vector-editor"
+      ]
+    },
+    {
+      "id": "L01-vector-operations",
+      "level": 1,
+      "module": "game-mathematics",
+      "title": "Сложение, вычитание и масштабирование",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-mathematics/sections/vector-operations.md",
+      "prerequisites": [
+        "L01-vectors"
+      ],
+      "concepts": [
+        "vector-addition",
+        "vector-subtraction",
+        "scalar-multiplication"
+      ],
+      "objectives": [
+        "Вычислять результирующее смещение"
+      ],
+      "assessment": "Реализовать операции и проверить на отрицательных компонентах",
+      "examples": [
+        "vector-operations"
+      ]
+    },
+    {
+      "id": "L01-vector-length",
+      "level": 1,
+      "module": "game-mathematics",
+      "title": "Длина вектора",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-mathematics/sections/vector-length.md",
+      "prerequisites": [
+        "L01-vectors",
+        "L01-scalars"
+      ],
+      "concepts": [
+        "euclidean-norm",
+        "pythagorean-theorem"
+      ],
+      "objectives": [
+        "Вычислять модуль в 2D и 3D"
+      ],
+      "assessment": "Реализовать длину и проверить нулевой и отрицательный случаи",
+      "examples": [
+        "vector-editor"
+      ]
+    },
+    {
+      "id": "L01-normalization",
+      "level": 1,
+      "module": "game-mathematics",
+      "title": "Нормализация вектора",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-mathematics/sections/normalization.md",
+      "prerequisites": [
+        "L01-vector-length",
+        "L01-vector-operations"
+      ],
+      "concepts": [
+        "unit-vector",
+        "zero-vector"
+      ],
+      "objectives": [
+        "Получать единичное направление безопасно"
+      ],
+      "assessment": "Реализовать нормализацию, включая нулевой вектор",
+      "examples": [
+        "normalization"
+      ]
+    },
+    {
+      "id": "L01-distance",
+      "level": 1,
+      "module": "game-mathematics",
+      "title": "Расстояние между точками",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-mathematics/sections/distance.md",
+      "prerequisites": [
+        "L01-vector-length",
+        "L01-vector-operations"
+      ],
+      "concepts": [
+        "euclidean-distance"
+      ],
+      "objectives": [
+        "Измерять расстояние через разность точек"
+      ],
+      "assessment": "Проверить симметрию и совпадающие точки",
+      "examples": [
+        "distance"
+      ]
+    },
+    {
+      "id": "L01-angles",
+      "level": 1,
+      "module": "game-mathematics",
+      "title": "Углы, градусы и радианы",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-mathematics/sections/angles.md",
+      "prerequisites": [
+        "L01-scalars",
+        "L01-axes"
+      ],
+      "concepts": [
+        "radian",
+        "degree"
+      ],
+      "objectives": [
+        "Преобразовывать единицы угла"
+      ],
+      "assessment": "Вычислить четверть и полный оборот в радианах",
+      "examples": [
+        "trigonometry"
+      ]
+    },
+    {
+      "id": "L01-trigonometry",
+      "level": 1,
+      "module": "game-mathematics",
+      "title": "Sin, cos и tan в игровой геометрии",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-mathematics/sections/trigonometry.md",
+      "prerequisites": [
+        "L01-angles",
+        "L01-vectors"
+      ],
+      "concepts": [
+        "sine",
+        "cosine",
+        "tangent"
+      ],
+      "objectives": [
+        "Получать направление в плоскости из угла"
+      ],
+      "assessment": "Реализовать направление для четырёх четвертей",
+      "examples": [
+        "trigonometry"
+      ]
+    },
+    {
+      "id": "L01-interpolation",
+      "level": 1,
+      "module": "game-mathematics",
+      "title": "Линейная интерполяция",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-mathematics/sections/interpolation.md",
+      "prerequisites": [
+        "L01-vector-operations",
+        "L01-scalars"
+      ],
+      "concepts": [
+        "lerp",
+        "interpolation-factor"
+      ],
+      "objectives": [
+        "Вычислять промежуточную позицию"
+      ],
+      "assessment": "Реализовать lerp и объяснить результат при t вне 0–1",
+      "examples": [
+        "interpolation"
+      ]
+    },
+    {
+      "id": "L01-translation",
+      "level": 1,
+      "module": "transformations",
+      "title": "Перемещение объекта",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/transformations/sections/translation.md",
+      "prerequisites": [
+        "L01-position",
+        "L01-vector-operations"
+      ],
+      "concepts": [
+        "translation"
+      ],
+      "objectives": [
+        "Менять позицию через смещение"
+      ],
+      "assessment": "Переместить объект по заданному вектору",
+      "examples": [
+        "transform-editor"
+      ]
+    },
+    {
+      "id": "L01-rotation",
+      "level": 1,
+      "module": "transformations",
+      "title": "Вращение и Euler angles",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/transformations/sections/rotation.md",
+      "prerequisites": [
+        "L01-angles",
+        "L01-handedness"
+      ],
+      "concepts": [
+        "rotation",
+        "euler-angles",
+        "rotation-order"
+      ],
+      "objectives": [
+        "Управлять ориентацией объекта по осям"
+      ],
+      "assessment": "Сравнить последовательности вращения по двум осям",
+      "examples": [
+        "transform-editor"
+      ]
+    },
+    {
+      "id": "L01-scale",
+      "level": 1,
+      "module": "transformations",
+      "title": "Масштаб",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/transformations/sections/scale.md",
+      "prerequisites": [
+        "L01-scalars",
+        "L01-position"
+      ],
+      "concepts": [
+        "uniform-scale",
+        "nonuniform-scale"
+      ],
+      "objectives": [
+        "Менять размер без подмены координат геометрии"
+      ],
+      "assessment": "Сравнить равномерный и неравномерный scale",
+      "examples": [
+        "transform-editor"
+      ]
+    },
+    {
+      "id": "L01-transform",
+      "level": 1,
+      "module": "transformations",
+      "title": "Transform и порядок преобразований",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/transformations/sections/transform.md",
+      "prerequisites": [
+        "L01-translation",
+        "L01-rotation",
+        "L01-scale"
+      ],
+      "concepts": [
+        "transform",
+        "transform-composition"
+      ],
+      "objectives": [
+        "Объяснять итоговую форму и положение объекта"
+      ],
+      "assessment": "Предсказать результат S/R/T в разных порядках",
+      "examples": [
+        "transform-editor"
+      ]
+    },
+    {
+      "id": "L01-scene-graph",
+      "level": 1,
+      "module": "transformations",
+      "title": "Иерархия объектов и Scene Graph",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/transformations/sections/scene-graph.md",
+      "prerequisites": [
+        "L01-transform",
+        "L01-scene-bootstrap"
+      ],
+      "concepts": [
+        "scene-graph",
+        "parent-child"
+      ],
+      "objectives": [
+        "Создавать иерархию связанных объектов"
+      ],
+      "assessment": "Собрать вращающийся родительский объект с дочерним",
+      "examples": [
+        "scene-graph"
+      ]
+    },
+    {
+      "id": "L01-local-world",
+      "level": 1,
+      "module": "transformations",
+      "title": "Локальные и мировые координаты",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/transformations/sections/local-world.md",
+      "prerequisites": [
+        "L01-scene-graph",
+        "L01-position"
+      ],
+      "concepts": [
+        "local-space",
+        "world-space"
+      ],
+      "objectives": [
+        "Различать локальное и мировое положение"
+      ],
+      "assessment": "Предсказать мировую позицию дочернего объекта после поворота родителя",
+      "examples": [
+        "local-world"
+      ]
+    },
+    {
+      "id": "L01-geometry",
+      "level": 1,
+      "module": "game-objects",
+      "title": "Геометрия и примитивы",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-objects/sections/geometry.md",
+      "prerequisites": [
+        "L01-scene-bootstrap",
+        "L01-position"
+      ],
+      "concepts": [
+        "vertex",
+        "edge",
+        "face",
+        "geometry",
+        "primitive"
+      ],
+      "objectives": [
+        "Объяснить из чего состоит геометрия"
+      ],
+      "assessment": "Изменить параметры примитива и сравнить сетки",
+      "examples": [
+        "geometry-inspector"
+      ]
+    },
+    {
+      "id": "L01-material",
+      "level": 1,
+      "module": "game-objects",
+      "title": "Материалы и внешний вид",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-objects/sections/material.md",
+      "prerequisites": [
+        "L01-geometry",
+        "L01-scene-bootstrap"
+      ],
+      "concepts": [
+        "material",
+        "mesh-geometry-material"
+      ],
+      "objectives": [
+        "Различать форму и внешний вид"
+      ],
+      "assessment": "Применить разные материалы к одной геометрии",
+      "examples": [
+        "material-editor"
+      ]
+    },
+    {
+      "id": "L01-object-state",
+      "level": 1,
+      "module": "game-objects",
+      "title": "Игровой объект и его представление",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-objects/sections/object-state.md",
+      "prerequisites": [
+        "L01-game-model",
+        "L01-geometry",
+        "L01-material"
+      ],
+      "concepts": [
+        "game-object-data",
+        "visual-sync"
+      ],
+      "objectives": [
+        "Хранить игровые данные отдельно от mesh"
+      ],
+      "assessment": "Изменить данные и обновить представление через явную синхронизацию",
+      "examples": [
+        "game-state"
+      ]
+    },
+    {
+      "id": "L01-object-lifecycle",
+      "level": 1,
+      "module": "game-objects",
+      "title": "Создание и удаление игровых объектов",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-objects/sections/object-lifecycle.md",
+      "prerequisites": [
+        "L01-object-state",
+        "L01-scene-lifecycle"
+      ],
+      "concepts": [
+        "object-ownership",
+        "object-removal"
+      ],
+      "objectives": [
+        "Управлять владением и удалением объектов"
+      ],
+      "assessment": "Удалить объект без остаточного состояния или ресурса",
+      "examples": [
+        "scene-lifecycle"
+      ]
+    },
+    {
+      "id": "L01-projection",
+      "level": 1,
+      "module": "camera-and-rendering",
+      "title": "Перспектива и ортографическая проекция",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/camera-and-rendering/sections/projection.md",
+      "prerequisites": [
+        "L01-scene-bootstrap",
+        "L01-local-world"
+      ],
+      "concepts": [
+        "perspective-projection",
+        "orthographic-projection"
+      ],
+      "objectives": [
+        "Выбрать тип камеры по игровой задаче"
+      ],
+      "assessment": "Сравнить видимые размеры объектов на разных расстояниях",
+      "examples": [
+        "camera-playground"
+      ]
+    },
+    {
+      "id": "L01-fov",
+      "level": 1,
+      "module": "camera-and-rendering",
+      "title": "Field of View и aspect ratio",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/camera-and-rendering/sections/fov.md",
+      "prerequisites": [
+        "L01-projection",
+        "L01-angles"
+      ],
+      "concepts": [
+        "vertical-fov",
+        "aspect-ratio"
+      ],
+      "objectives": [
+        "Настраивать поле обзора и пропорции"
+      ],
+      "assessment": "Объяснить изменение кадра при FOV и resize",
+      "examples": [
+        "fov-playground"
+      ]
+    },
+    {
+      "id": "L01-clipping",
+      "level": 1,
+      "module": "camera-and-rendering",
+      "title": "Near и far clipping planes",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/camera-and-rendering/sections/clipping.md",
+      "prerequisites": [
+        "L01-projection"
+      ],
+      "concepts": [
+        "near-plane",
+        "far-plane",
+        "frustum"
+      ],
+      "objectives": [
+        "Объяснить исчезновение объектов за границами камеры"
+      ],
+      "assessment": "Установить near/far и предсказать видимость объектов",
+      "examples": [
+        "clipping-planes"
+      ]
+    },
+    {
+      "id": "L01-camera-direction",
+      "level": 1,
+      "module": "camera-and-rendering",
+      "title": "Положение и направление камеры",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/camera-and-rendering/sections/camera-direction.md",
+      "prerequisites": [
+        "L01-local-world",
+        "L01-projection"
+      ],
+      "concepts": [
+        "camera-target"
+      ],
+      "objectives": [
+        "Наводить камеру на объект"
+      ],
+      "assessment": "Настроить камеру на заданную цель без изменения положения цели",
+      "examples": [
+        "camera-playground"
+      ]
+    },
+    {
+      "id": "L01-viewport",
+      "level": 1,
+      "module": "camera-and-rendering",
+      "title": "Viewport, разрешение и pixel ratio",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/camera-and-rendering/sections/viewport.md",
+      "prerequisites": [
+        "L01-fov",
+        "L01-scene-lifecycle"
+      ],
+      "concepts": [
+        "viewport",
+        "device-pixel-ratio",
+        "render-resolution"
+      ],
+      "objectives": [
+        "Различать CSS и физические пиксели"
+      ],
+      "assessment": "Измерить размер буфера и исправить искажение после resize",
+      "examples": [
+        "camera-playground"
+      ]
+    },
+    {
+      "id": "L01-lighting",
+      "level": 1,
+      "module": "camera-and-rendering",
+      "title": "Базовое освещение сцены",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/camera-and-rendering/sections/lighting.md",
+      "prerequisites": [
+        "L01-material",
+        "L01-projection"
+      ],
+      "concepts": [
+        "ambient-light",
+        "directional-light",
+        "light-intensity"
+      ],
+      "objectives": [
+        "Управлять источником света и наблюдать материал"
+      ],
+      "assessment": "Сравнить освещаемый и неосвещаемый материалы",
+      "examples": [
+        "light-playground"
+      ]
+    },
+    {
+      "id": "L01-render-overview",
+      "level": 1,
+      "module": "camera-and-rendering",
+      "title": "Как формируется изображение",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/camera-and-rendering/sections/render-overview.md",
+      "prerequisites": [
+        "L01-viewport",
+        "L01-lighting"
+      ],
+      "concepts": [
+        "render-overview"
+      ],
+      "objectives": [
+        "Проследить путь сцена–камера–рендерер–кадр на высоком уровне"
+      ],
+      "assessment": "Объяснить, какой этап меняет состояние, а какой изображение",
+      "examples": []
+    },
+    {
+      "id": "L01-frame-time",
+      "level": 1,
+      "module": "game-time",
+      "title": "Кадры, FPS и frame time",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-time/sections/frame-time.md",
+      "prerequisites": [
+        "L01-render-overview",
+        "L01-scalars"
+      ],
+      "concepts": [
+        "frame",
+        "fps",
+        "frame-time"
+      ],
+      "objectives": [
+        "Вычислять длительность кадра"
+      ],
+      "assessment": "Перевести 30/60/144 FPS в миллисекунды",
+      "examples": [
+        "fps-comparison"
+      ]
+    },
+    {
+      "id": "L01-loop",
+      "level": 1,
+      "module": "game-time",
+      "title": "Game Loop и requestAnimationFrame",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-time/sections/loop.md",
+      "prerequisites": [
+        "L01-frame-time",
+        "L01-object-state"
+      ],
+      "concepts": [
+        "game-loop",
+        "request-animation-frame",
+        "update-render"
+      ],
+      "objectives": [
+        "Организовать обновление и отображение"
+      ],
+      "assessment": "Реализовать цикл с одним владельцем RAF",
+      "examples": [
+        "game-loop"
+      ]
+    },
+    {
+      "id": "L01-delta-time",
+      "level": 1,
+      "module": "game-time",
+      "title": "Delta time и независимость от FPS",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-time/sections/delta-time.md",
+      "prerequisites": [
+        "L01-loop",
+        "L01-vector-operations"
+      ],
+      "concepts": [
+        "delta-time",
+        "frame-rate-independent-movement"
+      ],
+      "objectives": [
+        "Вычислять смещение за прошедшее время"
+      ],
+      "assessment": "Проверить одинаковое расстояние за 2 секунды при 30/60/144 FPS",
+      "examples": [
+        "fps-comparison"
+      ]
+    },
+    {
+      "id": "L01-pause-resume",
+      "level": 1,
+      "module": "game-time",
+      "title": "Пауза, возобновление и большие интервалы",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/game-time/sections/pause-resume.md",
+      "prerequisites": [
+        "L01-delta-time",
+        "L01-scene-lifecycle"
+      ],
+      "concepts": [
+        "simulation-pause",
+        "clock-reset"
+      ],
+      "objectives": [
+        "Предотвращать скачок после паузы и двойной RAF"
+      ],
+      "assessment": "Проверить остановку, повторный запуск и сброс timestamp",
+      "examples": [
+        "game-loop"
+      ]
+    },
+    {
+      "id": "L01-velocity",
+      "level": 1,
+      "module": "movement-and-input",
+      "title": "Позиция, скорость и направление",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/movement-and-input/sections/velocity.md",
+      "prerequisites": [
+        "L01-normalization",
+        "L01-delta-time"
+      ],
+      "concepts": [
+        "velocity",
+        "position-integration"
+      ],
+      "objectives": [
+        "Интегрировать постоянную скорость по времени"
+      ],
+      "assessment": "Реализовать движение в заданном направлении",
+      "examples": [
+        "movement"
+      ]
+    },
+    {
+      "id": "L01-keyboard",
+      "level": 1,
+      "module": "movement-and-input",
+      "title": "Состояние клавиатуры",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/movement-and-input/sections/keyboard.md",
+      "prerequisites": [
+        "L01-loop"
+      ],
+      "concepts": [
+        "keyboard-state",
+        "pressed-released-held"
+      ],
+      "objectives": [
+        "Отделять состояние ввода от событий"
+      ],
+      "assessment": "Реализовать удержание нескольких клавиш и очистку при blur",
+      "examples": [
+        "input-inspector"
+      ]
+    },
+    {
+      "id": "L01-mouse",
+      "level": 1,
+      "module": "movement-and-input",
+      "title": "Мышь и координаты указателя",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/movement-and-input/sections/mouse.md",
+      "prerequisites": [
+        "L01-viewport",
+        "L01-keyboard"
+      ],
+      "concepts": [
+        "pointer-position",
+        "pointer-delta"
+      ],
+      "objectives": [
+        "Получать координаты и смещение указателя"
+      ],
+      "assessment": "Сравнить абсолютную позицию и delta",
+      "examples": [
+        "input-inspector"
+      ]
+    },
+    {
+      "id": "L01-diagonal",
+      "level": 1,
+      "module": "movement-and-input",
+      "title": "Диагональное движение",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/movement-and-input/sections/diagonal.md",
+      "prerequisites": [
+        "L01-velocity",
+        "L01-keyboard",
+        "L01-normalization"
+      ],
+      "concepts": [
+        "diagonal-speed"
+      ],
+      "objectives": [
+        "Сохранять скорость при комбинации клавиш"
+      ],
+      "assessment": "Сравнить длины скоростей W и W+D",
+      "examples": [
+        "diagonal-movement"
+      ]
+    },
+    {
+      "id": "L01-camera-control",
+      "level": 1,
+      "module": "movement-and-input",
+      "title": "Базовое управление камерой",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/movement-and-input/sections/camera-control.md",
+      "prerequisites": [
+        "L01-camera-direction",
+        "L01-mouse",
+        "L01-delta-time",
+        "L01-rotation"
+      ],
+      "concepts": [
+        "camera-control"
+      ],
+      "objectives": [
+        "Управлять камерой без привязки к FPS"
+      ],
+      "assessment": "Реализовать управление yaw и ограничить pitch",
+      "examples": [
+        "input-inspector"
+      ]
+    },
+    {
+      "id": "L01-player-control",
+      "level": 1,
+      "module": "movement-and-input",
+      "title": "Управление игровым объектом",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/movement-and-input/sections/player-control.md",
+      "prerequisites": [
+        "L01-diagonal",
+        "L01-object-state",
+        "L01-keyboard"
+      ],
+      "concepts": [
+        "input-to-intent"
+      ],
+      "objectives": [
+        "Отделять input intent от обновления игрока"
+      ],
+      "assessment": "Реализовать переносимый контроллер движения",
+      "examples": [
+        "movement"
+      ]
+    },
+    {
+      "id": "L01-game-design",
+      "level": 1,
+      "module": "first-game",
+      "title": "План Crystal Collector",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/first-game/sections/game-design.md",
+      "prerequisites": [
+        "L01-player-control",
+        "L01-object-lifecycle",
+        "L01-lighting",
+        "L01-pause-resume"
+      ],
+      "concepts": [
+        "prototype-scope"
+      ],
+      "objectives": [
+        "Определить состояние, правила и минимальный состав игры"
+      ],
+      "assessment": "Составить схему состояний, ввода и отображения",
+      "examples": []
+    },
+    {
+      "id": "L01-arena",
+      "level": 1,
+      "module": "first-game",
+      "title": "Арена и размещение кристаллов",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/first-game/sections/arena.md",
+      "prerequisites": [
+        "L01-game-design",
+        "L01-local-world",
+        "L01-material"
+      ],
+      "concepts": [
+        "arena-layout"
+      ],
+      "objectives": [
+        "Разместить игровые объекты и установить границы"
+      ],
+      "assessment": "Создать арену с объектами и воспроизводимыми позициями",
+      "examples": [
+        "crystal-collector"
+      ]
+    },
+    {
+      "id": "L01-collect",
+      "level": 1,
+      "module": "first-game",
+      "title": "Сбор кристаллов и границы арены",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/first-game/sections/collect.md",
+      "prerequisites": [
+        "L01-arena",
+        "L01-distance",
+        "L01-player-control"
+      ],
+      "concepts": [
+        "distance-trigger",
+        "coordinate-clamp"
+      ],
+      "objectives": [
+        "Реализовать ограничение координат и сбор по дистанции"
+      ],
+      "assessment": "Проверить границы арены и однократный сбор",
+      "examples": [
+        "crystal-collector"
+      ]
+    },
+    {
+      "id": "L01-score",
+      "level": 1,
+      "module": "first-game",
+      "title": "Счёт и завершение игры",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/first-game/sections/score.md",
+      "prerequisites": [
+        "L01-collect",
+        "L01-game-model"
+      ],
+      "concepts": [
+        "score",
+        "win-condition"
+      ],
+      "objectives": [
+        "Обновлять счёт и завершать игру по правилу"
+      ],
+      "assessment": "Проверить победу и невозможность двойного начисления",
+      "examples": [
+        "crystal-collector"
+      ]
+    },
+    {
+      "id": "L01-restart",
+      "level": 1,
+      "module": "first-game",
+      "title": "Перезапуск и итоговый проект",
+      "status": "ready",
+      "document": "docs/learning/01-beginner/first-game/sections/restart.md",
+      "prerequisites": [
+        "L01-score",
+        "L01-pause-resume",
+        "L01-object-lifecycle"
+      ],
+      "concepts": [
+        "game-reset"
+      ],
+      "objectives": [
+        "Восстанавливать исходное состояние без утечек"
+      ],
+      "assessment": "Самостоятельно собрать игру и проверить полный цикл",
+      "examples": [
+        "crystal-collector"
+      ]
+    }
+  ]
+}

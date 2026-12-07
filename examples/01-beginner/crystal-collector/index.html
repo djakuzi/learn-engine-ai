@@ -1,0 +1,7 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Crystal Collector — Learn Engine</title><link rel="stylesheet" href="./styles.css"><style>body{margin:0;background:#101b2a;color:#dcebf5;font:15px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:clamp(.55rem,3vw,2rem)}details{margin-top:1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#17293c;padding:1rem;border-radius:8px}</style></head><body><main><div id="game"></div><details><summary>Исходный код игровой модели</summary><pre id="source"></pre></details></main><script type="module">
+import {mountCrystalCollector} from './view.mjs';
+import {mountThreeRenderer} from './three-renderer.mjs';
+import source from './model.mjs?raw';
+mountCrystalCollector(document.querySelector('#game'),mountThreeRenderer);
+document.querySelector('#source').textContent=source;
+</script></body></html>

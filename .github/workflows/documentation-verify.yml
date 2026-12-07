@@ -1,0 +1,66 @@
+name: Documentation / Verify
+on:
+  push:
+    branches: [release/beginner]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Production acceptance (no publication)
+        env:
+          VISUAL_EVIDENCE_DIR: ${{ runner.temp }}/visual-evidence
+        run: node tools/project/production-acceptance.mjs --out release-evidence
+      - name: Verify reproducible acceptance evidence
+        run: node tools/project/verify-acceptance-evidence.mjs release-evidence
+      - name: Release metadata gate
+        if: github.ref_name == 'release/beginner'
+        run: node tools/project/release-gate.mjs
+      - name: Save acceptance evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-acceptance-evidence
+          path: release-evidence
+          if-no-files-found: warn
+      - name: Save visual review material
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-review-material
+          path: ${{ runner.temp }}/visual-evidence
+          if-no-files-found: warn
+      - name: Save committed lockfile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-lockfile
+          path: package-lock.json
+          if-no-files-found: warn
+      - name: Save compiled preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: documentation-preview
+          path: apps/documentation/build
+          if-no-files-found: error
+      - name: Save standalone examples
+        uses: actions/upload-artifact@v4
+        with:
+          name: standalone-examples
+          path: |
+            examples/01-beginner/first-scene/dist
+            examples/01-beginner/crystal-collector/dist
+          if-no-files-found: error

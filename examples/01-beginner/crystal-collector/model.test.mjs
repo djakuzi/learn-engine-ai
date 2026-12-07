@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {arena,layout,createGame,score,setGameRunning,updateGame} from './model.mjs';
+const playing=()=>setGameRunning(createGame(),true);
+const approx=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
+const advance=(s,intent,seconds,fps=60)=>{for(let i=0;i<Math.round(seconds*fps);i++)s=updateGame(s,intent,1/fps);return s;};
+test('layout has eight unique reachable ids, independent game instances',()=>{assert.equal(layout.length,8);assert.equal(new Set(layout.map(c=>c.id)).size,8);assert.ok(layout.every(c=>Math.abs(c.x)<6.55&&Math.abs(c.z)<6.55));const a=createGame(),b=createGame();a.crystals[0].collected=true;assert.equal(score(b),0);assert.equal(a.status,'ready');});
+test('ready, paused and won do not advance',()=>{const a=createGame();assert.equal(updateGame(a,{x:1,z:0},.1),a);const b=setGameRunning(playing(),false);assert.equal(b.status,'paused');assert.equal(updateGame(b,{x:1,z:0},.1),b);const c={...playing(),status:'won'};assert.equal(updateGame(c,{x:1,z:0},.1),c);assert.equal(setGameRunning(c,true),c);});
+test('frame rate independent diagonal movement',()=>{for(const fps of [30,60,144]){const s=advance(playing(),{x:1,z:1},1,fps);approx(Math.hypot(s.player.x,s.player.z),4);approx(s.elapsed,1);}});
+test('arena clamps both axes, including player half width',()=>{const s=advance(playing(),{x:1,z:-1},5);approx(s.player.x,arena.half-arena.playerRadius);approx(s.player.z,-arena.half+arena.playerRadius);});
+test('pickup radius includes boundary and excludes outside',()=>{for(const [x,expected] of [[.84,1],[.85,1],[.86,0]]){const s={...playing(),player:{x,z:0},crystals:[{id:1,x:0,z:0,collected:false},{id:2,x:4,z:4,collected:false}]};assert.equal(score(updateGame(s,{x:0,z:0},.1)),expected);}});
+test('collection is immutable and idempotent',()=>{let s=playing();s={...s,player:{x:layout[0].x,z:layout[0].z}};const next=updateGame(s,{x:0,z:0},.1);assert.equal(score(s),0);assert.equal(score(next),1);assert.deepEqual(next.lastCollected,[1]);const repeat=updateGame(next,{x:0,z:0},.1);assert.equal(score(repeat),1);assert.deepEqual(repeat.lastCollected,[]);});
+test('all crystals reachable by real movement and victory stops simulation',()=>{let s=playing();for(const c of layout){for(let i=0;i<200&&!s.crystals.find(x=>x.id===c.id).collected;i++){const dx=c.x-s.player.x,dz=c.z-s.player.z;const len=Math.hypot(dx,dz);s=updateGame(s,{x:dx/Math.max(1,len),z:dz/Math.max(1,len)},1/30);}assert.ok(s.crystals.find(x=>x.id===c.id).collected);}assert.equal(score(s),8);assert.equal(s.status,'won');assert.equal(updateGame(s,{x:1,z:1},.1),s);const reset=createGame();assert.equal(score(reset),0);assert.equal(reset.elapsed,0);assert.deepEqual(reset.player,{x:0,z:0});});
+test('invalid delta time rejected and zero frame is inert',()=>{const s=playing();for(const dt of [-1,NaN,Infinity,.101])assert.throws(()=>updateGame(s,{x:0,z:0},dt),RangeError);assert.equal(updateGame(s,{x:1,z:0},0),s);});
+test('empty input advances time without moving',()=>{const s=updateGame(playing(),{x:0,z:0},.1);assert.deepEqual(s.player,{x:0,z:0});approx(s.elapsed,.1);});
