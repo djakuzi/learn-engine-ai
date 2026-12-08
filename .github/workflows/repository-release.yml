@@ -1,0 +1,265 @@
+name: Repository / Release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/repository-release.yml'
+permissions:
+  contents: read
+concurrency:
+  group: learn-engine-pages
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && github.event.head_commit.message == 'release-learn-engine-1.0.0'))
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      needed: ${{ steps.version.outputs.needed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: version
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="$(node -p "require('./package.json').version")"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(git ls-remote --refs origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          import {validateLockfile} from './tools/project/lockfile.mjs';
+          const json=p=>JSON.parse(readFileSync(p,'utf8'));
+          const root=json('package.json'), site=json('apps/documentation/package.json'), lock=json('package-lock.json');
+          assert.equal(site.version,root.version);
+          assert.equal(lock.version,root.version);
+          assert.deepEqual(validateLockfile(lock,root,site),[]);
+          for(const plugin of json('.agents/plugins/marketplace.json').plugins) assert.equal(json(plugin.source.path+'/.codex-plugin/plugin.json').version,root.version);
+          assert.ok(readFileSync('CHANGELOG.md','utf8').split('\n').some(l=>l.startsWith('## ['+root.version+'] — ')),'Missing release changelog');
+          JS
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --refs origin "refs/tags/$version" >/dev/null; then
+            test "$(git ls-remote origin "refs/tags/$version^{}" | cut -f1)" = "$GITHUB_SHA"
+            if gh release view "$version" --json isDraft --jq '.isDraft' | grep -qx false; then
+              echo "Release already published; no overwrite."
+              echo "needed=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "needed=true" >> "$GITHUB_OUTPUT"
+  production:
+    needs: prepare
+    if: needs.prepare.outputs.needed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - run: node tools/project/release-gate.mjs
+      - name: Production acceptance
+        env:
+          VISUAL_EVIDENCE_DIR: ${{ runner.temp }}/visual-evidence
+        run: node tools/project/production-acceptance.mjs --out release-evidence
+      - run: node tools/project/verify-acceptance-evidence.mjs release-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-evidence
+          path: release-evidence
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-visual
+          path: ${{ runner.temp }}/visual-evidence
+          if-no-files-found: warn
+      - name: Package verified outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/release-assets"
+          mkdir -p "$out" "$RUNNER_TEMP/standalone/first-scene" "$RUNNER_TEMP/standalone/crystal-collector"
+          cp -a examples/01-beginner/first-scene/dist/. "$RUNNER_TEMP/standalone/first-scene/"
+          cp -a examples/01-beginner/crystal-collector/dist/. "$RUNNER_TEMP/standalone/crystal-collector/"
+          for dir in apps/documentation/build "$RUNNER_TEMP/standalone"; do
+            test -z "$(find "$dir" \( -type l -o -name node_modules -o -name .git \) -print -quit)"
+          done
+          test -f apps/documentation/build/index.html
+          test -f "$RUNNER_TEMP/standalone/first-scene/index.html"
+          test -f "$RUNNER_TEMP/standalone/crystal-collector/index.html"
+          (cd apps/documentation/build && zip -qr "$out/learn-engine-site.zip" .)
+          (cd "$RUNNER_TEMP/standalone" && zip -qr "$out/learn-engine-examples.zip" first-scene crystal-collector)
+          for file in "$out"/*.zip; do
+            unzip -tq "$file"
+            test "$(stat -c%s "$file")" -le 16777216
+          done
+          git diff --exit-code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-production-assets
+          path: ${{ runner.temp }}/release-assets/*.zip
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/documentation/build
+  offline:
+    needs: prepare
+    if: needs.prepare.outputs.needed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated exporter dependencies
+        run: |
+          npm install --prefix "$RUNNER_TEMP/learn-engine-offline" --no-save --package-lock=false mathjax-full@3.2.1
+          echo "NODE_PATH=$RUNNER_TEMP/learn-engine-offline/node_modules" >> "$GITHUB_ENV"
+          python -m pip install mistune==3.2.1 playwright==1.57.0
+          sudo apt-get update
+          sudo apt-get install -y graphviz
+          python -m playwright install --with-deps chromium
+          python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print("CHROMIUM_PATH="+p.chromium.executable_path); p.stop()' >> "$GITHUB_ENV"
+      - run: npm run verify:core
+      - run: python tools/project/browser-first-scene-preview.py
+      - run: python tools/project/offline/browser.py
+      - run: python tools/project/offline/browser-hub.py
+      - name: Verify code editors in batches
+        run: |
+          count=$(node -p "require('./curriculum/challenges.json').challenges.length")
+          for ((start=0; start<count; start+=6)); do
+            python -u tools/project/browser-challenges.py --start "$start" --limit 6
+          done
+      - name: Package autonomous course
+        run: |
+          set -euo pipefail
+          python tools/project/offline/export.py "$RUNNER_TEMP/learn-engine-offline.html"
+          (cd "$RUNNER_TEMP" && zip -q learn-engine-offline.zip learn-engine-offline.html)
+          unzip -tq "$RUNNER_TEMP/learn-engine-offline.zip"
+          test "$(stat -c%s "$RUNNER_TEMP/learn-engine-offline.zip")" -le 16777216
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-offline-asset
+          path: ${{ runner.temp }}/learn-engine-offline.zip
+          if-no-files-found: error
+  deploy:
+    needs: [production, offline]
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+  public:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.57.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/project/browser-capabilities.py
+      - name: Verify published site
+        env:
+          LEARN_PUBLIC_URL: https://djakuzi.github.io/learn-engine-ai/
+        run: python tools/project/browser-docusaurus.py
+  publish:
+    needs: [prepare, production, offline, deploy, public]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-production-assets
+          path: ${{ runner.temp }}/release-assets
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-offline-asset
+          path: ${{ runner.temp }}/release-assets
+      - name: Verify archives and immutable tag, publish release
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(git ls-remote --refs origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          assets="$RUNNER_TEMP/release-assets"
+          for name in learn-engine-site.zip learn-engine-examples.zip learn-engine-offline.zip; do
+            test -f "$assets/$name"
+            unzip -tq "$assets/$name"
+            test "$(stat -c%s "$assets/$name")" -le 16777216
+          done
+          test "$(find "$assets" -type f | wc -l)" -eq 3
+          (cd "$assets" && sha256sum learn-engine-site.zip learn-engine-examples.zip learn-engine-offline.zip > SHA256SUMS)
+          if git ls-remote --exit-code --refs origin "refs/tags/$VERSION" >/dev/null; then
+            test "$(git ls-remote origin "refs/tags/$VERSION^{}" | cut -f1)" = "$GITHUB_SHA"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$VERSION" "$GITHUB_SHA" -m "Release $VERSION"
+            git push origin "refs/tags/$VERSION"
+          fi
+          test "$(git ls-remote origin "refs/tags/$VERSION^{}" | cut -f1)" = "$GITHUB_SHA"
+          if gh release view "$VERSION" >/dev/null 2>&1; then
+            echo "Existing release is not overwritten."
+          else
+            notes="$RUNNER_TEMP/release-notes.md"
+            {
+              printf '[Открыть документацию](https://djakuzi.github.io/learn-engine-ai/) · [Деплой GitHub Pages и релизные проверки](%s/%s/actions/runs/%s)\n\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+              printf 'Проверенный SHA: %s\n\n' "$GITHUB_SHA"
+              printf 'learn-engine-offline.zip — распаковать и открыть HTML; learn-engine-site.zip — разместить на HTTP-хостинге с base /learn-engine-ai/; learn-engine-examples.zip — два самостоятельных проекта, запускать через HTTP-сервер. SHA256SUMS — контрольные суммы архивов.\n\n'
+              awk -v header="## [$VERSION] — " 'index($0,header)==1{show=1;found=1} show && /^## / && index($0,header)!=1{exit} show{print} END{if(!found)exit 1}' CHANGELOG.md
+            } > "$notes"
+            gh release create "$VERSION" --verify-tag --title "Learn Engine $VERSION" --notes-file "$notes" --latest "$assets/learn-engine-site.zip" "$assets/learn-engine-offline.zip" "$assets/learn-engine-examples.zip" "$assets/SHA256SUMS"
+          fi
+          gh release view "$VERSION" --json tagName,isDraft,isPrerelease,assets,url > "$RUNNER_TEMP/release.json"
+          python - "$RUNNER_TEMP/release.json" "$VERSION" <<'PY'
+          import json,sys
+          r=json.load(open(sys.argv[1]))
+          assert r['tagName']==sys.argv[2] and not r['isDraft'] and not r['isPrerelease']
+          assert {a['name'] for a in r['assets']}=={'learn-engine-site.zip','learn-engine-offline.zip','learn-engine-examples.zip','SHA256SUMS'}
+          print(r['url'])
+          PY
+          mkdir "$RUNNER_TEMP/release-download"
+          gh release download "$VERSION" --dir "$RUNNER_TEMP/release-download" --pattern '*.zip' --pattern SHA256SUMS
+          cmp "$assets/SHA256SUMS" "$RUNNER_TEMP/release-download/SHA256SUMS"
+          (cd "$RUNNER_TEMP/release-download" && sha256sum -c SHA256SUMS)
+          echo "Verified release $VERSION, annotated tag $GITHUB_SHA, downloaded assets and checksums."

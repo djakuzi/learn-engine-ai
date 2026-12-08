@@ -1,7 +1,7 @@
 {
   "name": "learn-engine-documentation",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "scripts": {
     "dev": "node ../../tools/project/prepare-site.mjs && docusaurus start",
     "build": "node ../../tools/project/prepare-site.mjs && docusaurus build",

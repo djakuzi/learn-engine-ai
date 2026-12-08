@@ -4,7 +4,7 @@
 
 [Карта обучения](docs/learning/index.md) · [Учебная программа](docs/project/curriculum/index.md) · [Roadmap](docs/project/workflow/roadmap.md) · [Архитектура сайта](docs/apps/documentation/index.md)
 
-Статус: **Beginner published / public verification**. [Сайт Learn Engine](https://djakuzi.github.io/learn-engine-ai/). 50 уроков, 26 лабораторий, 31 редактор JavaScript, Crystal Collector. На `9d4257a` прошли три CI workflow и Release Gate; PR #2 объединён с main (`7c8b7ed`). GitHub Pages подтвердил публикацию `b742d72`: 200 core tests, production build и браузерные проверки прошли. Независимое образовательное ревью не проводилось (разовое исключение владельца). Проверка публичного HTTPS origin ещё не подтверждена. [Отчёт релизной проверки](docs/project/workflow/sections/release-verification.md).
+Версия продукта: **1.0.0 — Beginner**. [Сайт Learn Engine](https://djakuzi.github.io/learn-engine-ai/) · [GitHub Releases](https://github.com/djakuzi/learn-engine-ai/releases) · [Changelog](CHANGELOG.md). 50 уроков, 26 лабораторий, 31 редактор JavaScript, Crystal Collector. Публичная версия Beginner прошла полный [HTTPS smoke test](https://github.com/djakuzi/learn-engine-ai/actions/runs/47948805213). Точный SHA версии 1.0.0 проверяется и публикуется через Repository / Release; факт выпуска определяется тегом и GitHub Release. [Правила релизов](docs/project/workflow/rules/releaseRule.md) · [Отчёт приёмки](docs/project/workflow/sections/release-verification.md).
 
 ## Проверки без сторонних зависимостей
 
@@ -58,6 +58,10 @@ python tools/project/offline/browser.py
 ```
 
 Требования к инструменту экспорта и ограничения описаны в [документации сайта](docs/apps/documentation/index.md). Для полноценной приёмки после успешной сборки: `python tools/project/browser-docusaurus.py` (Playwright 1.57.0, установленный Chromium). Релизный барьер: `node tools/project/release-gate.mjs`.
+
+## История разработки
+
+Следующие записи описывают состояние на соответствующей фазе, а не актуальные блокеры версии 1.0.0.
 
 ## Phase 11 — практическая разработка
 
